@@ -890,11 +890,13 @@ const shopTotals = (node) => {
   return {
     pay: priced.reduce((sum, item) => sum + (item.wartosc_brutto ?? 0), 0),
     count: items.length,
-    missing: items.length - priced.length,
+    missing: items.filter((item) => !hasPrice(item) && !item.kupione).length,
+    bought: items.filter((item) => item.kupione).length,
   };
 };
 
 const shopPriceLine = (item, sheet) => {
+  if (item.kupione) return "Kupione według pisma (kwota poza tym zestawieniem)";
   if (!hasPrice(item)) return "Brak ceny, pozycja nie wchodzi do sumy";
   if (sheet.ceny === "netto") {
     return item.vat === 0
@@ -919,18 +921,20 @@ const shopItemCard = (item, sheet) => {
     <li><a href="${escapeHtml(offer.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offer.opis)}</a> <strong>${zl(shopOfferPay(offer, item))}</strong></li>
   `).join("");
   return `
-    <article class="shop-item${hasPrice(item) ? "" : " is-unpriced"}" data-lp="${escapeHtml(item.lp)}">
+    <article class="shop-item${hasPrice(item) || item.kupione ? "" : " is-unpriced"}" data-lp="${escapeHtml(item.lp)}">
       <header class="shop-head">
         <span class="shop-lp">${escapeHtml(item.lp)}</span>
         <div class="shop-title">
           <p class="shop-category">${escapeHtml(item.kategoria)}</p>
           <h4>${escapeHtml(item.produkt)}</h4>
         </div>
-        <p class="shop-value">${item.wartosc_brutto != null ? `<span>Razem do zapłaty</span><strong>${zl(item.wartosc_brutto)}</strong>` : "<span>Razem</span><strong>brak ceny</strong>"}</p>
+        <p class="shop-value">${item.wartosc_brutto != null ? `<span>Razem do zapłaty</span><strong>${zl(item.wartosc_brutto)}</strong>` : `<span>Razem</span><strong>${item.kupione ? "kupione" : "brak ceny"}</strong>`}</p>
       </header>
       ${item.parametry ? `<p class="shop-specs">${escapeHtml(item.parametry)}</p>` : ""}
       <dl class="shop-facts">
         ${shopFact("Ilość", `${item.ilosc} szt.`)}
+        ${item.lokalizacja ? `<div class="shop-place"><dt>Lokalizacja</dt><dd><strong>${escapeHtml(item.lokalizacja)}</strong></dd></div>` : ""}
+        ${item.przeniesienie ? `<div class="shop-place"><dt>Przeniesienie</dt><dd>${escapeHtml(item.przeniesienie)}</dd></div>` : ""}
         ${shopFact("Cena", escapeHtml(shopPriceLine(item, sheet)))}
         ${shopFact("Sklep", shop)}
         ${shopFact("Dostępność", item.dostepnosc ? escapeHtml(item.dostepnosc) : "")}
@@ -946,9 +950,11 @@ const shopItemCard = (item, sheet) => {
 
 const shopSummaryText = (node) => {
   const totals = shopTotals(node);
+  const allBought = totals.bought === totals.count;
   return [
     `${totals.count} poz.`,
-    `${zl(totals.pay)} do zapłaty`,
+    allBought ? null : `${zl(totals.pay)} do zapłaty`,
+    totals.bought ? `${totals.bought} kupione` : null,
     totals.missing ? `${totals.missing} bez ceny` : null,
   ].filter(Boolean).join(" · ");
 };
@@ -994,9 +1000,12 @@ const shopJumpTargets = () => zakupyListopad.arkusze.flatMap((sheet) => (sheet.s
 const renderShopping = () => {
   const all = shopAllTotals();
   els.shoppingTabCount.textContent = all.count;
-  els.shoppingSummary.textContent = `Wyposażenie maturalne oraz wyposażenie pracowni (gastronomiczno-spożywcza, fryzjerska), z linkami do sklepów i kontrofertami. Przy każdej pozycji kwota do zapłaty: przy VAT 0% cena netto, przy VAT 23% cena z VAT. Ceny sprawdzone ${isoToPl(zakupyListopad.data_eksportu)}. Pozycje bez ceny nie wchodzą do sum.`;
+  els.shoppingSummary.textContent = `Wyposażenie maturalne, wyposażenie pracowni (gastronomiczno-spożywcza, fryzjerska) i monitory interaktywne z pisma p. Kalety, z linkami do sklepów, kontrofertami i lokalizacjami sprzętu. Przy każdej pozycji kwota do zapłaty: przy VAT 0% cena netto, przy VAT 23% cena z VAT. Ceny sprawdzone ${isoToPl(zakupyListopad.data_eksportu)}. Pozycje bez ceny nie wchodzą do sum.`;
   const tiles = [
-    ...zakupyListopad.arkusze.map((sheet) => [`sheet-${sheet.id}`, sheet.nazwa, zl(shopTotals(sheet).pay)]),
+    ...zakupyListopad.arkusze.map((sheet) => {
+      const totals = shopTotals(sheet);
+      return [`sheet-${sheet.id}`, sheet.nazwa, totals.bought === totals.count ? `${totals.count} kupione` : zl(totals.pay)];
+    }),
     ["total", "Razem do zapłaty", zl(all.pay)],
     ["count", "Pozycji", all.count],
     ["missing", "Bez ceny", all.missing],
@@ -1013,8 +1022,9 @@ const renderShopping = () => {
 
 const renderShoppingPrint = () => {
   const line = (item, sheet) => {
-    const price = hasPrice(item) ? `${item.ilosc} szt. × ${shopPriceLine(item, sheet)}, razem ${zl(item.wartosc_brutto)} do zapłaty` : `${item.ilosc} szt., brak ceny`;
-    return [`${item.lp}. ${item.produkt}`, price, item.sklep, item.link].filter(Boolean).join("; ");
+    const price = hasPrice(item) ? `${item.ilosc} szt. × ${shopPriceLine(item, sheet)}, razem ${zl(item.wartosc_brutto)} do zapłaty` : `${item.ilosc} szt., ${item.kupione ? "kupione według pisma" : "brak ceny"}`;
+    const place = [item.lokalizacja && `lokalizacja: ${item.lokalizacja}`, item.przeniesienie && `przeniesienie: ${item.przeniesienie}`].filter(Boolean).join("; ");
+    return [`${item.lp}. ${item.produkt}`, price, place, item.sklep, item.link].filter(Boolean).join("; ");
   };
   const sections = zakupyListopad.arkusze.flatMap((sheet) => (sheet.sekcje ?? [sheet]).map((node) => ({ sheet, node })));
   els.printSheet.innerHTML = `

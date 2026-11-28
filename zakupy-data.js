@@ -275,7 +275,9 @@ export const zakupyListopad = {
               "cena_brutto": 21463.5,
               "link": "https://www.ceneo.pl/107976503"
             }
-          ]
+          ],
+          "lokalizacja": "Pokój nauczycielski (sala 16)",
+          "przeniesienie": "Xerox 7845 z pokoju nauczycielskiego → gabinet 25 (Arek Mocarski)"
         },
         {
           "lp": 12,
@@ -369,7 +371,9 @@ export const zakupyListopad = {
                   "link": "https://www.sklep-dell.pl/dell-pro-24-all-in-one-qc24250-bto154-qc24250-emea.html"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
+              "lokalizacja": "Gabinet 37",
+              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → pokój nauczycielski (sala 16)"
             },
             {
               "lp": 2,
@@ -399,7 +403,9 @@ export const zakupyListopad = {
                   "link": "https://printmark.pl/sklep/xerox-versalink-b7130-2"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł.",
+              "lokalizacja": "Pokój nauczycielski (sala 16)",
+              "przeniesienie": "Canon z pokoju nauczycielskiego → Maciek Fluder"
             },
             {
               "lp": 3,
@@ -927,7 +933,8 @@ export const zakupyListopad = {
                   "link": "https://www.sklep-dell.pl/dell-pro-24-all-in-one-qc24250-bto154-qc24250-emea.html"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
+              "lokalizacja": "Sala 41"
             },
             {
               "lp": 2,
@@ -971,7 +978,8 @@ export const zakupyListopad = {
                   "link": "https://www.mediaexpert.pl/komputery-i-tablety/drukarki-i-urzadzenia-biurowe/urzadzenia-wielofunkcyjne/urzadzenie-wielofunkcyjne-epson-ecotank-l6570"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 570,00 zł, oferta Y 4 199,00 zł, oferta Z 5 700,00 zł; kwota do planu 4 819,82 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 570,00 zł, oferta Y 4 199,00 zł, oferta Z 5 700,00 zł; kwota do planu 4 819,82 zł.",
+              "lokalizacja": "Gabinet 13 (Marzena Filusz)"
             },
             {
               "lp": 4,
@@ -1042,6 +1050,120 @@ export const zakupyListopad = {
               "weryfikacja": "Pismo z 17.11.2026: oferta X 3 000,00 zł, oferta Y 3 460,20 zł, oferta Z 3 954,00 zł; kwota do planu 3 000,00 zł."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "kaleta",
+      "nazwa": "Zakupy listopad 2026 / pismo p. Kaleta",
+      "opis": "Pismo dyrektora Kalety z 15.11.2026: 5 monitorów interaktywnych, już kupionych. Lokalizacje: sala 2, sala 18, sala 29, sala 41 (na ścianę, nie na kółkach), sala 09.",
+      "ceny": "brak",
+      "sumy": {},
+      "pozycje": [
+        {
+          "lp": 1,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 2",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 2,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 18",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 3,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 29",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 4,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 41: na ścianę, nie na kółkach!",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Montaż na ścianie, nie na kółkach (uchwyt ścienny).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 5,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 09",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
         }
       ]
     }
