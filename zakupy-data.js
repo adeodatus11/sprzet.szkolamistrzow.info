@@ -1,4 +1,4 @@
-// Zakładka "Zakupy listopad 2027": zestawienie zakupów dokładnie według arkusza (JSON z arkusza Claude).
+// Zakładka "Zakupy listopad 2026": zestawienie zakupów dokładnie według arkusza (JSON z arkusza Claude).
 // Dwa arkusze: "Wyposażenie maturalne" (ceny brutto) i "Wyposażenie pracowni" (ceny netto + VAT) z działami:
 // pracownia gastronomiczno-spożywcza i pracownia fryzjerska wg pisma z 17.11.2026 (podpisany wniosek na 125 000 zł); pracownia handlowa usunięta 27.11.2026 (niesfinansowana w całości).
 // lp to numer pozycji z arkusza (5a = pozycja dopisana później). Daty w formacie RRRR-MM-DD.
@@ -7,7 +7,7 @@
 // sumy: tylko sumy przy kontrofertach dla wyposażenia maturalnego (z arkusza); pozostałe sumy liczy strona.
 
 export const zakupyListopad = {
-  "tytul": "Zakupy listopad 2027",
+  "tytul": "Zakupy listopad 2026",
   "zrodlo": {
     "opis": "Arkusz Claude (zestawienie zakupów ZSZ nr 5)",
     "url": "https://claude.ai/artifact/NfdWVnneWSFudyGAmnRvdK"

@@ -874,7 +874,7 @@ const renderNis2Print = () => {
   `;
 };
 
-// ---------- Zakupy listopad 2027 ----------
+// ---------- Zakupy listopad 2026 ----------
 
 const moneyFormat = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
 const zl = (value) => `${moneyFormat.format(value)} zł`;
