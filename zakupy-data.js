@@ -373,7 +373,7 @@ export const zakupyListopad = {
               ],
               "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
               "lokalizacja": "Gabinet 37",
-              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → pokój nauczycielski (sala 16)"
+              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → administrator Maciej Fluder"
             },
             {
               "lp": 2,
@@ -405,7 +405,7 @@ export const zakupyListopad = {
               ],
               "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł.",
               "lokalizacja": "Pokój nauczycielski (sala 16)",
-              "przeniesienie": "Canon z pokoju nauczycielskiego → Maciek Fluder"
+              "przeniesienie": "Canon z pokoju nauczycielskiego → administrator Maciej Fluder"
             },
             {
               "lp": 3,
@@ -1207,7 +1207,7 @@ export const zakupyListopad = {
           "cena_szt_brutto": null,
           "wartosc_brutto": null,
           "przenoszone": true,
-          "lokalizacja": "Pokój nauczycielski (sala 16)",
+          "lokalizacja": "Administrator Maciej Fluder",
           "przeniesienie": "Z gabinetu 37",
           "sklep": null,
           "dostepnosc": null,
@@ -1229,7 +1229,7 @@ export const zakupyListopad = {
           "cena_szt_brutto": null,
           "wartosc_brutto": null,
           "przenoszone": true,
-          "lokalizacja": "Maciek Fluder",
+          "lokalizacja": "Administrator Maciej Fluder",
           "przeniesienie": "Z pokoju nauczycielskiego (sala 16)",
           "sklep": null,
           "dostepnosc": null,
