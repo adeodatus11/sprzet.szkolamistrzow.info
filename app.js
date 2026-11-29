@@ -890,13 +890,15 @@ const shopTotals = (node) => {
   return {
     pay: priced.reduce((sum, item) => sum + (item.wartosc_brutto ?? 0), 0),
     count: items.length,
-    missing: items.filter((item) => !hasPrice(item) && !item.kupione).length,
+    missing: items.filter((item) => !hasPrice(item) && !item.kupione && !item.przenoszone).length,
     bought: items.filter((item) => item.kupione).length,
+    moved: items.filter((item) => item.przenoszone).length,
   };
 };
 
 const shopPriceLine = (item, sheet) => {
   if (item.kupione) return "Kupione według pisma (kwota poza tym zestawieniem)";
+  if (item.przenoszone) return "Bez zakupu: sprzęt już jest w szkole, tylko do przeniesienia";
   if (!hasPrice(item)) return "Brak ceny, pozycja nie wchodzi do sumy";
   if (sheet.ceny === "netto") {
     return item.vat === 0
@@ -921,14 +923,14 @@ const shopItemCard = (item, sheet) => {
     <li><a href="${escapeHtml(offer.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offer.opis)}</a> <strong>${zl(shopOfferPay(offer, item))}</strong></li>
   `).join("");
   return `
-    <article class="shop-item${hasPrice(item) || item.kupione ? "" : " is-unpriced"}" data-lp="${escapeHtml(item.lp)}">
+    <article class="shop-item${hasPrice(item) || item.kupione || item.przenoszone ? "" : " is-unpriced"}" data-lp="${escapeHtml(item.lp)}">
       <header class="shop-head">
         <span class="shop-lp">${escapeHtml(item.lp)}</span>
         <div class="shop-title">
           <p class="shop-category">${escapeHtml(item.kategoria)}</p>
           <h4>${escapeHtml(item.produkt)}</h4>
         </div>
-        <p class="shop-value">${item.wartosc_brutto != null ? `<span>Razem do zapłaty</span><strong>${zl(item.wartosc_brutto)}</strong>` : `<span>Razem</span><strong>${item.kupione ? "kupione" : "brak ceny"}</strong>`}</p>
+        <p class="shop-value">${item.wartosc_brutto != null ? `<span>Razem do zapłaty</span><strong>${zl(item.wartosc_brutto)}</strong>` : `<span>Razem</span><strong>${item.kupione ? "kupione" : item.przenoszone ? "do przeniesienia" : "brak ceny"}</strong>`}</p>
       </header>
       ${item.parametry ? `<p class="shop-specs">${escapeHtml(item.parametry)}</p>` : ""}
       <dl class="shop-facts">
@@ -950,11 +952,12 @@ const shopItemCard = (item, sheet) => {
 
 const shopSummaryText = (node) => {
   const totals = shopTotals(node);
-  const allBought = totals.bought === totals.count;
+  const allSpecial = totals.bought + totals.moved === totals.count;
   return [
     `${totals.count} poz.`,
-    allBought ? null : `${zl(totals.pay)} do zapłaty`,
+    allSpecial ? null : `${zl(totals.pay)} do zapłaty`,
     totals.bought ? `${totals.bought} kupione` : null,
+    totals.moved ? `${totals.moved} do przeniesienia` : null,
     totals.missing ? `${totals.missing} bez ceny` : null,
   ].filter(Boolean).join(" · ");
 };
@@ -1004,7 +1007,7 @@ const renderShopping = () => {
   const tiles = [
     ...zakupyListopad.arkusze.map((sheet) => {
       const totals = shopTotals(sheet);
-      return [`sheet-${sheet.id}`, sheet.nazwa, totals.bought === totals.count ? `${totals.count} kupione` : zl(totals.pay)];
+      return [`sheet-${sheet.id}`, sheet.nazwa, totals.bought === totals.count ? `${totals.count} kupione` : totals.moved === totals.count ? `${totals.count} do przeniesienia` : zl(totals.pay)];
     }),
     ["total", "Razem do zapłaty", zl(all.pay)],
     ["count", "Pozycji", all.count],
@@ -1022,7 +1025,7 @@ const renderShopping = () => {
 
 const renderShoppingPrint = () => {
   const line = (item, sheet) => {
-    const price = hasPrice(item) ? `${item.ilosc} szt. × ${shopPriceLine(item, sheet)}, razem ${zl(item.wartosc_brutto)} do zapłaty` : `${item.ilosc} szt., ${item.kupione ? "kupione według pisma" : "brak ceny"}`;
+    const price = hasPrice(item) ? `${item.ilosc} szt. × ${shopPriceLine(item, sheet)}, razem ${zl(item.wartosc_brutto)} do zapłaty` : `${item.ilosc} szt., ${item.kupione ? "kupione według pisma" : item.przenoszone ? "do przeniesienia, bez zakupu" : "brak ceny"}`;
     const place = [item.lokalizacja && `lokalizacja: ${item.lokalizacja}`, item.przeniesienie && `przeniesienie: ${item.przeniesienie}`].filter(Boolean).join("; ");
     return [`${item.lp}. ${item.produkt}`, price, place, item.sklep, item.link].filter(Boolean).join("; ");
   };
