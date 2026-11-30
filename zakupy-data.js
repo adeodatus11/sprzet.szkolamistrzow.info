@@ -373,7 +373,13 @@ export const zakupyListopad = {
               ],
               "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
               "lokalizacja": "Gabinet 37",
-              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → administrator Maciej Fluder"
+              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → administrator Maciej Fluder",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "1",
+                "nazwa": "Komputer All-in-One MSI PRO AP242P 14M",
+                "zmiana": "ten sam produkt"
+              }
             },
             {
               "lp": 2,
@@ -405,7 +411,13 @@ export const zakupyListopad = {
               ],
               "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł.",
               "lokalizacja": "Pokój nauczycielski (sala 16)",
-              "przeniesienie": "Canon z pokoju nauczycielskiego → administrator Maciej Fluder"
+              "przeniesienie": "Canon z pokoju nauczycielskiego → administrator Maciej Fluder",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "2",
+                "nazwa": "Urządzenie wielofunkcyjne Xerox VersaLink B7130",
+                "zmiana": "ten sam produkt"
+              }
             },
             {
               "lp": 3,
@@ -435,7 +447,13 @@ export const zakupyListopad = {
                   "link": "https://allegro.pl/produkt/wentylator-osiowy-bvn-bsms-600-612-mm-56215fff-6878-4254-8e60-3f73e3e7df0a"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 898,00 zł, oferta Y 1 131,99 zł, oferta Z 2 239,88 zł; kwota do planu 898,00 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 898,00 zł, oferta Y 1 131,99 zł, oferta Z 2 239,88 zł; kwota do planu 898,00 zł.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "3",
+                "nazwa": "Wentylator podłogowy Velano VELWEPR0007",
+                "zmiana": "ten sam produkt"
+              }
             },
             {
               "lp": 4,
@@ -470,7 +488,13 @@ export const zakupyListopad = {
                   "cena_netto": 3088.62,
                   "link": "https://www.mediaexpert.pl/p/2465264"
                 }
-              ]
+              ],
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "4",
+                "nazwa": "Robot planetarny z podgrzewaniem Kenwood KWL90.124SI",
+                "zmiana": "ten sam produkt"
+              }
             },
             {
               "lp": 5,
@@ -495,7 +519,13 @@ export const zakupyListopad = {
                   "cena_netto": 178.05,
                   "link": "https://mediamarkt.pl/pl/product/_mikser-planetarny-maestro-mr-557-czarny-srebrny-172612739.html"
                 }
-              ]
+              ],
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "6",
+                "nazwa": "Mały robot planetarny (Maestro MR-557)",
+                "zmiana": "inny model: Bosch MUMS2EW00"
+              }
             },
             {
               "lp": 6,
@@ -525,18 +555,24 @@ export const zakupyListopad = {
                   "link": "https://www.neonet.pl/p/1475128-zmywarka-bosch-sms4hvw14e.html"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 599,99 zł, oferta Y 4 998,01 zł, oferta Z 6 098,00 zł; kwota do planu 4 855,96 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 599,99 zł, oferta Y 4 998,01 zł, oferta Z 6 098,00 zł; kwota do planu 4 855,96 zł.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "7",
+                "nazwa": "Zmywarka (Bosch SMS4HVI14E)",
+                "zmiana": "inny model: Bosch SMS4EVI08E"
+              }
             },
             {
               "lp": 7,
               "kategoria": "Zastawa – porcelana",
               "produkt": "IKEA VARDAGEN talerz, biały, 27 cm",
-              "parametry": "Porcelana skaleniowa, klasyczny kształt z rantem; do zmywarki i mikrofali",
-              "ilosc": 100,
+              "parametry": "Porcelana skaleniowa, klasyczny kształt z rantem; do zmywarki i mikrofali; na 120 osób (z zapasem)",
+              "ilosc": 120,
               "cena_szt_netto": 12.19,
               "vat": 0.23,
               "cena_szt_brutto": 14.99,
-              "wartosc_brutto": 1499.0,
+              "wartosc_brutto": 1798.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -549,18 +585,24 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/pl/c/Lubiana-Kaszub-Hel/1431"
                 }
               ],
-              "uwagi": "Nr art. 206.365.47. Talerze VARDAGEN można też kupić w serwisach 18 szt. (199 zł, po 6 talerzy płytkich, głębokich i deserowych): 17 serwisów = 3 383 zł zamiast 4 297 zł za trzy pozycje na sztuki; skład serwisu potwierdzić z IKEA."
+              "uwagi": "Nr art. 206.365.47. Talerze VARDAGEN można też kupić w serwisach 18 szt. (199 zł, po 6 talerzy płytkich, głębokich i deserowych): 17 serwisów = 3 383 zł zamiast 4 297 zł za trzy pozycje na sztuki; skład serwisu potwierdzić z IKEA.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "8",
+                "nazwa": "Talerz obiadowy płytki (Lubiana Kaszub/Hel 26,5 cm)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 8,
               "kategoria": "Zastawa – porcelana",
               "produkt": "IKEA VARDAGEN talerz głęboki, biały, 25 cm",
-              "parametry": "Porcelana skaleniowa, klasyczny rant, 0,3 l",
-              "ilosc": 100,
+              "parametry": "Porcelana skaleniowa, klasyczny rant, 0,3 l; na 120 osób (z zapasem)",
+              "ilosc": 120,
               "cena_szt_netto": 12.19,
               "vat": 0.23,
               "cena_szt_brutto": 14.99,
-              "wartosc_brutto": 1499.0,
+              "wartosc_brutto": 1798.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -573,18 +615,24 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/Talerz-gleboki-Kaszub-Hel-Lubiana-22-5-cm/2132"
                 }
               ],
-              "uwagi": "Nr art. 606.365.50."
+              "uwagi": "Nr art. 606.365.50.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "9",
+                "nazwa": "Talerz obiadowy głęboki (Lubiana Kaszub/Hel 22,5 cm)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 9,
               "kategoria": "Zastawa – porcelana",
               "produkt": "IKEA VARDAGEN talerzyk deserowy, biały, 22 cm",
-              "parametry": "Porcelana skaleniowa, klasyczny rant",
-              "ilosc": 100,
+              "parametry": "Porcelana skaleniowa, klasyczny rant; na 120 osób (z zapasem)",
+              "ilosc": 120,
               "cena_szt_netto": 10.56,
               "vat": 0.23,
               "cena_szt_brutto": 12.99,
-              "wartosc_brutto": 1299.0,
+              "wartosc_brutto": 1558.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -597,18 +645,24 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/pl/p/LUBIANA-KASZUBHEL-Talerz-Deserowy-Plytki-1-Szt.-Porcelanowy-19-cm-Bialy/2136"
                 }
               ],
-              "uwagi": "Nr art. 806.365.54."
+              "uwagi": "Nr art. 806.365.54.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "10",
+                "nazwa": "Talerz deserowy (Lubiana Kaszub/Hel 19 cm)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 10,
               "kategoria": "Zastawa – porcelana",
               "produkt": "IKEA 365+ miska, zaokrąglone boki, biała, 13 cm",
-              "parametry": "Porcelana skaleniowa, 0,4 l; mała miska obiadowa zamiast bulionówki ze spodkiem",
-              "ilosc": 100,
+              "parametry": "Porcelana skaleniowa, 0,4 l; mała miska obiadowa zamiast bulionówki ze spodkiem; na 120 osób (z zapasem)",
+              "ilosc": 120,
               "cena_szt_netto": 4.87,
               "vat": 0.23,
               "cena_szt_brutto": 5.99,
-              "wartosc_brutto": 599.0,
+              "wartosc_brutto": 718.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -621,18 +675,24 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/pl/p/LUBIANA-KASZUBHEL-Salaterka-Na-Przekaski-Biala-Miska-Porcelana-16-cm/2177"
                 }
               ],
-              "uwagi": "Nr art. 502.589.50."
+              "uwagi": "Nr art. 502.589.50.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "11",
+                "nazwa": "Bulionówka 300 ml (Lubiana Kaszub/Hel)",
+                "zmiana": "zamiast bulionówki: miska obiadowa IKEA"
+              }
             },
             {
               "lp": 11,
               "kategoria": "Zastawa – porcelana",
               "produkt": "IKEA VÄRDERA filiżanka ze spodkiem do kawy, biała, 20 cl",
-              "parametry": "Porcelana skaleniowa, 200 ml, spodek 15 cm w komplecie",
-              "ilosc": 100,
+              "parametry": "Porcelana skaleniowa, 200 ml, spodek 15 cm w komplecie; na 120 osób (z zapasem)",
+              "ilosc": 120,
               "cena_szt_netto": 14.63,
               "vat": 0.23,
               "cena_szt_brutto": 17.99,
-              "wartosc_brutto": 1799.0,
+              "wartosc_brutto": 2158.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -645,13 +705,19 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/pl/p/LUBIANA-KASZUBHEL-Filizanka-Do-Kawy-Herbaty-Porcelana-Biala-Ceramika-200ml/2163"
                 }
               ],
-              "uwagi": "Nr art. 602.774.63. Zastępuje filiżankę i spodek Lubiana (11,82 + 8,24 zł)."
+              "uwagi": "Nr art. 602.774.63. Zastępuje filiżankę i spodek Lubiana (11,82 + 8,24 zł).",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "13, 14",
+                "nazwa": "Filiżanka 200 ml i spodek 15 cm (Lubiana Kaszub/Hel)",
+                "zmiana": "inny producent: IKEA, spodek w komplecie"
+              }
             },
             {
               "lp": 12,
               "kategoria": "Zastawa – szkło",
               "produkt": "IKEA 365+ szklanka, szkło bezbarwne, 30 cl – opak. 6 szt.",
-              "parametry": "Szkło hartowane, 300 ml, do zmywarki; 20 opak. = 120 szt. (102 wg planu + 15 dodatkowych)",
+              "parametry": "Szkło hartowane, 300 ml, do zmywarki; 20 opak. = 120 szt. (na 120 osób)",
               "ilosc": 20,
               "cena_szt_netto": 20.32,
               "vat": 0.23,
@@ -669,13 +735,19 @@ export const zakupyListopad = {
                   "link": "https://krosno.com/products/szklanki-long-drink-basic-300ml"
                 }
               ],
-              "uwagi": "Nr art. 702.783.58."
+              "uwagi": "Nr art. 702.783.58.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "15",
+                "nazwa": "Szklanka 300 ml (Krosno Basic)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 13,
               "kategoria": "Zastawa – sztućce",
               "produkt": "IKEA MARTORP komplet sztućców, 30 szt., stal nierdzewna",
-              "parametry": "Po 6 szt.: łyżka, widelec, nóż, łyżeczka, widelec do ciast; 20 kompletów = po 120 szt. (108 wg planu + 12 osób)",
+              "parametry": "Po 6 szt.: łyżka, widelec, nóż, łyżeczka, widelec do ciast; 20 kompletów = po 120 szt. każdego rodzaju (na 120 osób)",
               "ilosc": 20,
               "cena_szt_netto": 104.88,
               "vat": 0.23,
@@ -693,7 +765,13 @@ export const zakupyListopad = {
                   "link": "https://primegastro.pl/products/12-sztuk-lyzka-stolowa-luca-20-8-cm"
                 }
               ],
-              "uwagi": "Nr art. 301.675.07. Zastępuje 5 pozycji sztućców Luca z Prime Gastro (7 438,05 zł wg pisma)."
+              "uwagi": "Nr art. 301.675.07. Zastępuje 5 pozycji sztućców Luca z Prime Gastro (7 438,05 zł wg pisma).",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "16–20",
+                "nazwa": "Sztućce Luca: łyżka, widelec, nóż, łyżeczka, widelczyk deserowy",
+                "zmiana": "inny producent: komplety IKEA MARTORP"
+              }
             },
             {
               "lp": 14,
@@ -718,7 +796,13 @@ export const zakupyListopad = {
                   "link": "https://umstahl.pl/szafa-metalowa-aktowa-m-2ola-1000-24h,id476.html"
                 }
               ],
-              "weryfikacja": "Dotyczy szafy Umstahl z pisma: Pismo z 17.11.2026: oferta X 9 505,44 zł, oferta Y 10 332,00 zł, oferta Z 11 512,80 zł; kwota do planu 9 505,44 zł."
+              "weryfikacja": "Dotyczy szafy Umstahl z pisma: Pismo z 17.11.2026: oferta X 9 505,44 zł, oferta Y 10 332,00 zł, oferta Z 11 512,80 zł; kwota do planu 9 505,44 zł.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "21",
+                "nazwa": "Szafa metalowa (Umstahl M 2OLA 1000 MAG)",
+                "zmiana": "inny produkt: szafka ze stali nierdzewnej"
+              }
             },
             {
               "lp": 15,
@@ -748,7 +832,13 @@ export const zakupyListopad = {
                   "link": "https://allegro.pl/listing?string=hendi%20podgrzewacz%20na%20past%C4%99%20GN%201%2F1"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 526,39 zł, oferta Y 537,68 zł, oferta Z 992,61 zł; kwota do planu 526,39 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 526,39 zł, oferta Y 537,68 zł, oferta Z 992,61 zł; kwota do planu 526,39 zł.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "22",
+                "nazwa": "Podgrzewacz gastronomiczny Technica GN 1/1",
+                "zmiana": "ten sam produkt"
+              }
             },
             {
               "lp": 16,
@@ -772,7 +862,13 @@ export const zakupyListopad = {
                   "link": "https://bokono.pl/pl/p/Patera-Rita-Lubiana-30-cm/8891"
                 }
               ],
-              "uwagi": "Nr art. 401.255.50. Zamiast 4 pater Rita Lubiana (Bokono)."
+              "uwagi": "Nr art. 401.255.50. Zamiast 4 pater Rita Lubiana (Bokono).",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "23",
+                "nazwa": "Patera na ciasto (Rita Lubiana 30 cm)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 17,
@@ -796,7 +892,13 @@ export const zakupyListopad = {
                   "link": "https://primegastro.pl/products/serwer-do-ciasta-spiczasty-wzor"
                 }
               ],
-              "uwagi": "Nr art. 702.356.27. Zamiast łopatek THSL z Prime Gastro."
+              "uwagi": "Nr art. 702.356.27. Zamiast łopatek THSL z Prime Gastro.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "24",
+                "nazwa": "Łopatka do tortu (THSL 250 mm)",
+                "zmiana": "inny producent: IKEA"
+              }
             },
             {
               "lp": 18,
@@ -814,7 +916,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-00607367/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków."
+              "uwagi": "Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 19,
@@ -832,7 +937,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-70607364/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 706.073.64."
+              "uwagi": "Nr art. 706.073.64.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 20,
@@ -850,7 +958,13 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/vaerdera-filizanka-ze-spodkiem-do-kawy-bialy-60277463/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 602.774.63."
+              "uwagi": "Nr art. 602.774.63.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "13",
+                "nazwa": "Filiżanka 200 ml ze spodkiem",
+                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
+              }
             },
             {
               "lp": 21,
@@ -868,7 +982,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/vaerdera-kubek-bialy-10277366/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 102.773.66. Ta sama seria co filiżanki VÄRDERA; bez spodka."
+              "uwagi": "Nr art. 102.773.66. Ta sama seria co filiżanki VÄRDERA; bez spodka.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 22,
@@ -886,7 +1003,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/ikea-365-filizanka-ze-spodkiem-do-espresso-bialy-10283409/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 102.834.09."
+              "uwagi": "Nr art. 102.834.09.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 23,
@@ -904,7 +1024,13 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/vardagen-talerzyk-bialy-80636554/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 806.365.54."
+              "uwagi": "Nr art. 806.365.54.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "10",
+                "nazwa": "Talerz deserowy",
+                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
+              }
             },
             {
               "lp": 24,
@@ -922,7 +1048,13 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/dragon-widelec-do-salatek-deserow-stal-nierdz-30090382/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 300.903.82."
+              "uwagi": "Nr art. 300.903.82.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "20",
+                "nazwa": "Widelczyk deserowy",
+                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
+              }
             },
             {
               "lp": 25,
@@ -940,7 +1072,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/lysraeka-czajniczek-bialy-50621912/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 506.219.12. Zmywać ręcznie. Zastępuje szklany SKÄLRYTA."
+              "uwagi": "Nr art. 506.219.12. Zmywać ręcznie. Zastępuje szklany SKÄLRYTA.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 26,
@@ -958,7 +1093,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/underlaetta-termos-czarny-30360232/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 303.602.32. Zmywać ręcznie."
+              "uwagi": "Nr art. 303.602.32. Zmywać ręcznie.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 27,
@@ -976,7 +1114,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/ikea-365-dzbanek-z-pokrywka-szklo-bezbarwne-korek-50279721/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 502.797.21. Szkło można myć w zmywarce, pokrywkę ręcznie."
+              "uwagi": "Nr art. 502.797.21. Szkło można myć w zmywarce, pokrywkę ręcznie.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 28,
@@ -994,7 +1135,10 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/mattlig-dzbanek-do-spieniania-mleka-stal-nierdz-50149843/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 501.498.43. Można myć w zmywarce."
+              "uwagi": "Nr art. 501.498.43. Można myć w zmywarce.",
+              "wg_pisma": {
+                "status": "spoza_listy"
+              }
             },
             {
               "lp": 29,
@@ -1012,7 +1156,13 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/arv-broellop-patera-z-pokrywka-szklo-bezbarwne-40125550/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 401.255.50. Zamiast 4 pater Rita Lubiana (Bokono)."
+              "uwagi": "Nr art. 401.255.50. Zamiast 4 pater Rita Lubiana (Bokono).",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "23",
+                "nazwa": "Patera na ciasto",
+                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
+              }
             },
             {
               "lp": 30,
@@ -1030,12 +1180,30 @@ export const zakupyListopad = {
               "link": "https://www.ikea.com/pl/pl/p/dragon-lopatka-do-ciasta-stal-nierdz-70235627/",
               "data_sprawdzenia": "2026-11-30",
               "kontroferty": [],
-              "uwagi": "Nr art. 702.356.27. Zamiast łopatek THSL z Prime Gastro."
+              "uwagi": "Nr art. 702.356.27. Zamiast łopatek THSL z Prime Gastro.",
+              "wg_pisma": {
+                "status": "z_listy",
+                "poz": "24",
+                "nazwa": "Łopatka do ciasta",
+                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
+              }
             }
           ],
           "kwota_pisma": 47194.49,
           "kwota_pisma_opis": "Kwota z pisma z 17.11.2026 na wyposażenie pracowni gastronomiczno-spożywczej",
-          "kwota_pisma_uwagi": "Po zmianie zastawy, szkła i sztućców na IKEA, dodaniu zastawy kawowej na 24 osoby (filiżanki, kubki, espresso, talerzyki i widelczyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma, czajniczki LYSRÄKA, termosy, dzbanki, dzbanki na mleko), wymianie szaf na nierdzewne, usunięciu osobnego blendera (jest w zestawie z robotem) i aktualizacji cen z 30.11.2026."
+          "kwota_pisma_uwagi": "Zastawa do pracowni na 120 osób (z zapasem) i osobna zastawa kawowa na 24 osoby (filiżanki, kubki, espresso, talerzyki i widelczyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma, czajniczki LYSRÄKA, termosy, dzbanki, dzbanki na mleko), wszystko z IKEA; roboty i zmywarki z Media Expert; szafy nierdzewne; ceny z 30.11.2026.",
+          "pismo_pominiete": [
+            {
+              "poz": "5",
+              "nazwa": "Blender kielichowy do robota (Kenwood KAH359GL)",
+              "powod": "Nie kupujemy osobno: blender jest w zestawie z robotem Kenwood KWL90.124SI."
+            },
+            {
+              "poz": "12",
+              "nazwa": "Spodek 16 cm do bulionówki (Lubiana Kaszub/Hel)",
+              "powod": "Nie kupujemy: zamiast bulionówki ze spodkiem jest miska obiadowa."
+            }
+          ]
         },
         {
           "id": "fryzjerska",

@@ -35,7 +35,7 @@ Zasady opisu (też w komentarzu na początku pliku): zadania i decyzje zaczynaj�
 - strzałki ← i → na klawiaturze przełączają sąsiednie sale,
 - na telefonie dolny pasek ma przyciski „Poprzednia”, „Sale” (katalog) i „Następna”.
 
-- Osobna, niepodlinkowana strona `zastawa-7hq2mx/` porównuje zastawę do pracowni gastronomiczno-spożywczej: zamówienie 1 (Lubiana Kaszub/Hel, Krosno, sztućce Luca) i zamówienie 2 (wszystko z IKEA), ze zdjęciami, ceną za sztukę i wartością dla całej ilości. Stronę generuje `python3 tools/build-zastawa.py` (dane i ceny są w skrypcie); można ją wysłać jako link, nie pokazuje reszty serwisu.
+- Osobna, niepodlinkowana strona `zastawa-7hq2mx/` to zestawienie zakupów do pracowni gastronomiczno-spożywczej do wglądu: zastawa na 120 osób, zastawa kawowa na 24 osoby, sprzęt; przy każdej pozycji oznaczenie, czy była na liście z pisma z 17.11.2026 (spis rzeczowy), zdjęcia i ceny, a na końcu porównanie zastawy Lubiana/Krosno/Luca z IKEA. Stronę generuje `python3 tools/build-zastawa.py` z danych w `zakupy-data.js` (sekcja „gastronomiczna”, pola `wg_pisma` i `pismo_pominiete`); można ją wysłać jako link, nie pokazuje reszty serwisu.
 
 ## Publikacja
 
