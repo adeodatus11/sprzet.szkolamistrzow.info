@@ -699,16 +699,28 @@ export const pokoj16 = {
       "zdjecie": "assets/pokoj16/polmisek_27.jpg"
     },
     {
-      "id": "kubek_varde",
+      "id": "kubek_bialy",
       "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
       "rodzaj": "Kubek do kawy z mlekiem",
-      "nazwa": "IKEA VÄRDERA kubek, biały, 30 cl",
+      "nazwa": "IKEA 365+ kubek, biały, 24 cl",
       "ilosc": 24,
-      "cena_szt": 9.99,
+      "cena_szt": 4.99,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/vaerdera-kubek-bialy-10277366/",
-      "uwagi": "24 szt.: na 24 osoby. Nr art. 102.773.66. Ta sama seria co filiżanki VÄRDERA; bez spodka. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
-      "zdjecie": "assets/pokoj16/kubek_varde.jpg"
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-kubek-bialy-20282942/",
+      "uwagi": "24 szt.: na 24 osoby. Nr art. 202.829.42; porcelana skaleniowa, wys. 7 cm, śr. 9 cm; do zmywarki i mikrofali. Zamiast VÄRDERA kubek 30 cl.",
+      "zdjecie": "assets/pokoj16/kubek_bialy.jpg"
+    },
+    {
+      "id": "podkladka_9",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Podkładka pod kubek",
+      "nazwa": "IKEA 365+ podkładka pod kubek, korek, 9 cm – opak. 2 szt.",
+      "ilosc": 12,
+      "cena_szt": 3.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-podkladka-pod-kubek-korek-50282945/",
+      "uwagi": "12 opak. × 2 szt. = 24 podkładki do białych kubków IKEA 365+. Nr art. 502.829.45.",
+      "zdjecie": "assets/pokoj16/podkladka_9.jpg"
     },
     {
       "id": "espresso",
