@@ -184,3 +184,4 @@
 .pn16 .zi-meta { color: var(--muted); font-size: 13px; }
 .pn16 .zi-foot { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .pn16 .zi-foot a { overflow-wrap: anywhere; }
+.pn16 s.cat { color: var(--muted); font-size: 12px; }

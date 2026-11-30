@@ -64,6 +64,12 @@ POZYCJE = [
 ]
 
 for _p in POZYCJE: _p["ilosc"] = 120  # porównanie dla zastawy na 120 osób
+RABAT_IKEA = 0.10  # rabat 10% na zakupy z IKEA; cena za opakowanie (komplet) po rabacie zaokrąglona do grosza
+MARTORP_KAT = 129.0
+MARTORP = round(MARTORP_KAT * (1 - RABAT_IKEA), 2)
+for _p in POZYCJE:
+    if isinstance(_p["ikea"], dict):
+        _p["ikea"]["c"] = MARTORP / 5 if _p["ikea"].get("set") else round(_p["ikea"]["c"] * (1 - RABAT_IKEA) + 1e-9, 2)
 
 e = html.escape
 def zl(v): return f"{v:,.2f}".replace(",", " ").replace(".", ",") + " zł"
@@ -79,7 +85,7 @@ for p in POZYCJE:
         img = f'img/{kind}_{p["id"]}.jpg'
         szt = prod["c"] / prod["op"]
         if prod.get("set"):
-            pack = f'<div class="kv"><span>Komplet MARTORP</span><b>30 szt. za 129,00 zł</b></div><div class="kv"><span>Kupujemy</span><b>{n} kompletów = {n * prod["op"]} szt.</b></div>'
+            pack = f'<div class="kv"><span>Komplet MARTORP</span><b>30 szt. za {zl(MARTORP)} (katalogowo {zl(MARTORP_KAT)})</b></div><div class="kv"><span>Kupujemy</span><b>{n} kompletów = {n * prod["op"]} szt.</b></div>'
         elif prod["op"] > 1:
             pack = f'<div class="kv"><span>Opakowanie</span><b>{prod["op"]} szt. za {zl(prod["c"])}</b></div><div class="kv"><span>Kupujemy</span><b>{n} opak. = {n * prod["op"]} szt.</b></div>'
         else:
@@ -88,7 +94,7 @@ for p in POZYCJE:
         return f'''<div class="opt {kind}"><div class="tag">{"Zamówienie 1" if kind == "cur" else "Zamówienie 2 · IKEA"}</div>
           <a class="ph" href="{e(prod["u"])}" target="_blank" rel="noopener"><img src="{img}" alt="{e(prod["n"])}" loading="lazy" width="360" height="360"></a>
           <div class="txt"><a class="nm" href="{e(prod["u"])}" target="_blank" rel="noopener">{e(prod["n"])}</a>{nr}<div class="par">{e(prod["p"])} · {e(prod["s"])}</div>
-          <div class="kv big"><span>Cena za sztukę</span><b>{zl(szt)}</b></div>{pack}<div class="kv sum"><span>Razem</span><b>{zl(v)}</b></div></div></div>'''
+          <div class="kv big"><span>Cena za sztukę{" (z rabatem 10%)" if kind == "ikea" else ""}</span><b>{zl(szt)}</b></div>{pack}<div class="kv sum"><span>Razem</span><b>{zl(v)}</b></div></div></div>'''
     left = side(p["cur"], "cur", n_cur, v_cur)
     if isinstance(p["ikea"], dict):
         n_i, v_i = opak(p["ikea"], p["ilosc"]); tot_ikea += v_i
@@ -118,7 +124,7 @@ order2 = "".join(row2("ikea_" + p["id"], p["ikea"]["nr"], p["ikea"]["u"], p["ike
 sets = [p for p in POZYCJE if isinstance(p["ikea"], dict) and p["ikea"].get("set")]
 if sets:
     nk = max(opak(p["ikea"], p["ilosc"])[0] for p in sets)
-    order2 += row2("ikea_widelczyk", "301.675.07", sets[0]["ikea"]["u"], "MARTORP komplet sztućców, 30 szt., stal nierdzewna (po 6: łyżka, widelec, nóż, łyżeczka, widelec do ciast)", f"{nk} kompl.", 129.0, nk * 129.0)
+    order2 += row2("ikea_widelczyk", "301.675.07", sets[0]["ikea"]["u"], "MARTORP komplet sztućców, 30 szt., stal nierdzewna (po 6: łyżka, widelec, nóż, łyżeczka, widelec do ciast)", f"{nk} kompl.", MARTORP, nk * MARTORP)
 
 diff = tot_cur - tot_ikea
 
@@ -129,6 +135,15 @@ _pre = "export const zakupyListopad = "
 _data = json.loads(_src[_src.index(_pre) + len(_pre):].rstrip().rstrip(";"))
 SEC = next(se for sh in _data["arkusze"] for se in sh.get("sekcje", []) if se.get("id") == "gastronomiczna")
 ITEMS = {p["lp"]: p for p in SEC["pozycje"]}
+_src16 = Path("pokoj16-data.js").read_text(encoding="utf-8")
+_pre16 = "export const pokoj16 = "
+P16 = json.loads(_src16[_src16.index(_pre16) + len(_pre16):].rstrip().rstrip(";"))
+G16 = "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora"
+R16 = P16.get("rabat_ikea", 0)
+def unit16(x): return round(x["cena_szt"] * (1 - R16) + 1e-9, 2) if "IKEA" in x["sklep"] else x["cena_szt"]
+def val16(x): return round(unit16(x) * x["ilosc"], 2)
+MOVED = [x for x in P16["pozycje"] if x["grupa"] == G16]
+POKOJ = P16["pozycje"]
 
 # Pierwotna lista z pisma z 17.11.2026 zgłoszona do miasta: poz., rzecz, produkt, ilość, kwota do planu (brutto).
 PISMO = [
@@ -157,41 +172,43 @@ PISMO = [
     ("23", "Patera na ciasto", "Rita Lubiana 30 cm", 4, 103.96),
     ("24", "Łopatka do ciasta", "THSL 250 mm", 4, 325.46),
 ]
-# Co kupujemy zamiast pozycji z pisma (lp pozycji na obecnej liście) albo powód rezygnacji.
-PISMO_MAP = {"1": [1], "2": [2], "3": [3], "4": [4], "5": None, "6": [5], "7": [6], "8": [7], "9": [8], "10": [9],
-             "11": [10], "12": None, "13": [11, 20], "14": [11, 20], "15": [12], "16": [13], "17": [13], "18": [13],
-             "19": [13], "20": [13, 24], "21": [14], "22": [15], "23": [16, 29], "24": [17, 30]}
 PISMO_SKIP = {p["poz"]: p["powod"] for p in SEC.get("pismo_pominiete", [])}
+def _poz_list(txt):
+    out = []
+    for part in txt.split(","):
+        part = part.strip()
+        if "–" in part:
+            a, b = part.split("–"); out += [str(k) for k in range(int(a), int(b) + 1)]
+        elif part: out.append(part)
+    return out
+PISMO_MAP = {}
+for _it in SEC["pozycje"]:
+    _w = _it.get("wg_pisma", {})
+    if _w.get("status") == "z_listy":
+        for _k in _poz_list(_w["poz"]): PISMO_MAP.setdefault(_k, []).append(_it["lp"])
 
+def grupa(p):
+    k = p["kategoria"]
+    if k.startswith("Zastawa kawowa"): return "kawowa"
+    if k.startswith("Zastawa –"): return "zastawa"
+    if k in ("Patera na ciasto", "Łopatka do ciasta", "Półmisek") or k.startswith("Podgrzewacz"): return "serwowanie"
+    return "sprzet"
 GRUPY = [
     ("zastawa", "Zastawa do pracowni: na 120 osób",
-     "Komplet nakrycia dla 120 osób (100 osób z planu i zapas): talerz płytki, głęboki i deserowy, miska, filiżanka ze spodkiem, szklanka i sztućce (łyżka, widelec, nóż, łyżeczka, widelczyk do ciasta).",
-     [7, 8, 9, 10, 11, 12, 13]),
+     "Komplet nakrycia dla 120 osób (100 osób z planu i zapas): talerz płytki, głęboki i deserowy, miska, filiżanka ze spodkiem, szklanka i sztućce (łyżka, widelec, nóż, łyżeczka, widelczyk do ciasta)."),
     ("serwowanie", "Do serwowania w pracowni",
-     "Patery i łopatki w ilości z pisma (po 4 szt.), półmiski do wydawania potraw i podgrzewacze.",
-     [16, 17, 18, 19, 15]),
+     "Patery i łopatki w ilości z pisma (po 4 szt.) i podgrzewacze."),
     ("kawowa", "Zastawa kawowa: na 24 osoby",
-     "Osobny zestaw do kawy i herbaty na spotkania i przyjęcia dla 24 osób. Patery i łopatki są tu dodatkowo, oprócz 4 + 4 szt. dla pracowni.",
-     [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]),
-    ("sprzet", "Sprzęt i wyposażenie pracowni",
-     "Urządzenia, meble i sprzęt z pisma.",
-     [4, 5, 6, 14, 3, 1, 2]),
+     "Filiżanki ze spodkiem, talerzyki i widelczyki do ciasta dla 24 osób oraz dodatkowe 4 patery i 4 łopatki (oprócz 4 + 4 szt. dla pracowni). Kubki, filiżanki do espresso, czajniczki, termosy, dzbanki i półmiski są w pokoju nauczycielskim (niżej)."),
+    ("sprzet", "Sprzęt i wyposażenie pracowni", "Urządzenia, meble i sprzęt z pisma."),
 ]
-OSOBY = {
-    7: "120 szt.: na 120 osób", 8: "120 szt.: na 120 osób", 9: "120 szt.: na 120 osób", 10: "120 szt.: na 120 osób",
-    11: "120 szt. (filiżanka + spodek): na 120 osób",
-    12: "20 opak. × 6 szt. = 120 szklanek: na 120 osób",
-    13: "20 kompletów × 6 nakryć = po 120 łyżek, widelców, noży, łyżeczek i widelczyków: na 120 osób",
-    15: "2 zestawy × 2 szt. = 4 podgrzewacze GN 1/1",
-    16: "4 szt. (jak w piśmie)", 17: "4 szt. (jak w piśmie)", 18: "2 szt.", 19: "2 szt.",
-    20: "24 szt.: na 24 osoby", 21: "24 szt.: na 24 osoby", 22: "24 szt.: na 24 osoby", 23: "24 szt.: na 24 osoby",
-    24: "4 opak. × 6 szt. = 24 widelczyki: na 24 osoby",
-    25: "8 szt. × 0,8 l: 1 czajniczek na 3 osoby",
-    26: "8 szt. × 1,2 l: kawa, gorąca woda",
-    27: "8 szt. × 1,5 l: woda, soki",
-    28: "2 szt. × 0,5 l: mleko do kawy",
-    29: "4 szt. dodatkowo (oprócz 4 dla pracowni)", 30: "4 szt. dodatkowo (oprócz 4 dla pracowni)",
-}
+_order = {"sprzet": [4, 5, 6, 14, 3, 1, 2]}
+GRUPY = [(g, t, o, sorted([p["lp"] for p in SEC["pozycje"] if grupa(p) == g], key=lambda l: _order.get(g, []).index(l) if l in _order.get(g, []) else l)) for g, t, o in GRUPY]
+
+def img_key(link):
+    seg = [x for x in link.split("?")[0].rstrip("/").split("/") if x][-1]
+    seg = re.sub(r"\.html?$", "", seg)
+    return re.sub(r"[^a-z0-9-]", "", seg.lower())[-60:].strip("-")
 
 def ilosc_txt(p):
     n = p["ilosc"]
@@ -212,15 +229,20 @@ def badge(p, short=False):
     return '<span class="b off">spoza listy</span>' if short else '<div class="b off">Spoza listy zgłoszonej do miasta</div>'
 
 def foto(p, cls="ph"):
-    f = Path(SLUG, "img", f'g_{p["lp"]}.jpg')
-    if f.exists():
-        return f'<a class="{cls}" href="{e(p["link"])}" target="_blank" rel="noopener"><img src="img/g_{p["lp"]}.jpg" alt="{e(p["produkt"])}" loading="lazy" width="480" height="480"></a>'
+    k = img_key(p["link"])
+    if Path(SLUG, "img", f"g_{k}.jpg").exists():
+        return f'<a class="{cls}" href="{e(p["link"])}" target="_blank" rel="noopener"><img src="img/g_{k}.jpg" alt="{e(p["produkt"])}" loading="lazy" width="480" height="480"></a>'
     return f'<a class="{cls} noimg" href="{e(p["link"])}" target="_blank" rel="noopener">zdjęcie<br>w sklepie</a>'
+
+def price_html(kat, cena):
+    if kat is not None and abs(kat - cena) > 0.004:
+        return f'<s class="kat">{zl(kat)}</s> {zl(cena)}<small class="rab">rabat IKEA 10%</small>'
+    return zl(cena)
 
 def item_card(p):
     nr = nr_art(p)
     nr = f'<span class="nr">nr art. {e(nr)}</span>' if nr else ""
-    os_ = OSOBY.get(p["lp"], "")
+    os_ = p.get("na_ile_osob", "")
     os_ = f'<div class="os">{e(os_)}</div>' if os_ else ""
     w = p.get("wg_pisma", {}).get("status", "")
     return f'''<article class="it {"on" if w == "z_listy" else "off"}">{foto(p)}
@@ -229,7 +251,7 @@ def item_card(p):
     <div class="par">{e(p["parametry"])}</div>
     <div class="meta">{e(p["sklep"])} {nr}</div>{os_}
   </div>
-  <div class="pr"><div><span>Ilość</span><b>{ilosc_txt(p)}</b></div><div><span>Cena za szt.</span><b>{zl(p["cena_szt_brutto"])}</b></div><div class="tot"><span>Razem</span><b>{zl(p["wartosc_brutto"])}</b></div></div>
+  <div class="pr"><div><span>Ilość</span><b>{ilosc_txt(p)}</b></div><div><span>Cena za szt.</span><b>{price_html(p.get("cena_katalogowa_brutto"), p["cena_szt_brutto"])}</b></div><div class="tot"><span>Razem</span><b>{zl(p["wartosc_brutto"])}</b></div></div>
 </article>'''
 
 sekcje_html, nav = "", ""
@@ -241,9 +263,13 @@ for gid, tytul, opis, lps in GRUPY:
 
 suma = sum(p["wartosc_brutto"] for p in SEC["pozycje"])
 kwota = SEC["kwota_pisma"]
-on = [p for p in SEC["pozycje"] if p.get("wg_pisma", {}).get("status") == "z_listy"]
-off = [p for p in SEC["pozycje"] if p.get("wg_pisma", {}).get("status") != "z_listy"]
-s_on, s_off = sum(p["wartosc_brutto"] for p in on), sum(p["wartosc_brutto"] for p in off)
+kat_g = sum(p.get("cena_katalogowa_brutto", p["cena_szt_brutto"]) * p["ilosc"] for p in SEC["pozycje"])
+rab_g = kat_g - suma
+ikea_g = sum(p["wartosc_brutto"] for p in SEC["pozycje"] if "IKEA" in p["sklep"])
+s_mv = sum(val16(x) for x in MOVED); kat_mv = sum(x["cena_szt"] * x["ilosc"] for x in MOVED)
+s_16 = sum(val16(x) for x in POKOJ); kat_16 = sum(x["cena_szt"] * x["ilosc"] for x in POKOJ)
+ikea_16 = sum(val16(x) for x in POKOJ if "IKEA" in x["sklep"]); ikea_16_kat = sum(x["cena_szt"] * x["ilosc"] for x in POKOJ if "IKEA" in x["sklep"])
+rab_16 = kat_16 - s_16
 assert abs(sum(x[4] for x in PISMO) - kwota) < 0.01, sum(x[4] for x in PISMO)
 
 def mini(p):
@@ -251,7 +277,7 @@ def mini(p):
     return f'<span class="mini">{foto(p, "mph")}<span>{e(p["produkt"])} <i>{ilosc_txt(p)}{kaw}</i></span></span>'
 rows = ""
 for poz, rzecz, prod, il, kw in PISMO:
-    lps = PISMO_MAP[poz]
+    lps = PISMO_MAP.get(poz)
     if lps:
         teraz = "".join(mini(ITEMS[l]) for l in lps)
         st = '<span class="b on">kupujemy</span>'
@@ -259,7 +285,11 @@ for poz, rzecz, prod, il, kw in PISMO:
         teraz = f'<span class="skip">{e(PISMO_SKIP.get(poz, "Nie kupujemy."))}</span>'
         st = '<span class="b no">nie kupujemy</span>'
     rows += f'<tr><td class="r">{poz}</td><td><b>{e(rzecz)}</b><div class="sm">{e(prod)} · {il} {"opak." if "op." in prod or "komplet" in prod else "szt."}</div></td><td class="r">{zl(kw)}</td><td>{st}</td><td class="now">{teraz}</td></tr>'
-off_rows = "".join(f'<tr><td>{foto(p, "mph")}</td><td>{e(p["produkt"])}<div class="sm">{e(next(g[1] for g in GRUPY if p["lp"] in g[3]))}</div></td><td class="r">{ilosc_txt(p)}</td><td class="r">{zl(p["wartosc_brutto"])}</td></tr>' for p in off)
+def mv_row(x):
+    pp = {"link": x["link"], "produkt": x["nazwa"]}
+    os_ = x["uwagi"].split(". ")[0]
+    return f'<tr><td>{foto(pp, "mph")}</td><td><a href="{e(x["link"])}" target="_blank" rel="noopener">{e(x["nazwa"])}</a><div class="sm">{e(os_)}</div></td><td class="r">{x["ilosc"]} szt.</td><td class="r">{price_html(x["cena_szt"], unit16(x))}</td><td class="r">{zl(val16(x))}</td></tr>'
+mv_rows = "".join(mv_row(x) for x in MOVED)
 
 page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -315,6 +345,8 @@ th {{ font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(
 .mini i {{ font-style:normal; color:var(--muted); white-space:nowrap; }}
 .mph {{ flex:0 0 auto; display:block; width:40px; height:40px; border:1px solid var(--soft); border-radius:4px; background:#fff; overflow:hidden; font-size:9px; line-height:1.1; }}
 .skip {{ color:var(--no); }}
+s.kat {{ color:var(--muted); font-weight:400; font-size:12.5px; }}
+small.rab {{ display:block; color:var(--accent); font-size:11.5px; font-weight:600; text-align:right; }}
 tr.t td {{ font-weight:700; border-top:2px solid var(--ink); }}
 details.cmp {{ margin-top:36px; background:var(--sheet); border:1px solid var(--line); border-radius:10px; padding:4px 16px; }}
 details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; padding:10px 0; }}
@@ -340,18 +372,18 @@ details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; paddin
 <body><div class="wrap">
 <div class="eyebrow">ZSZ nr 5 we Wrocławiu · pracownia gastronomiczno-spożywcza</div>
 <h1>Pracownia gastronomiczna: zestawienie zakupów</h1>
-<p class="lead">Zestawienie do wglądu. <b>Zastawa do pracowni jest na 120 osób</b> (100 osób z planu i zapas), a osobna <b>zastawa kawowa na 24 osoby</b>. Przy każdej pozycji jest oznaczenie, czy ta rzecz była na pierwotnej liście zgłoszonej do miasta (pismo z 17.11.2026, niezależnie od ilości i modelu), czy jest spoza listy. Ceny brutto z {CHECKED}. Kliknij zdjęcie albo nazwę, żeby otworzyć produkt w sklepie.</p>
+<p class="lead">Zestawienie do wglądu. <b>Zastawa do pracowni jest na 120 osób</b> (100 osób z planu i zapas), a osobna <b>zastawa kawowa na 24 osoby</b>. W pracowni są tylko rzeczy z pierwotnej listy zgłoszonej do miasta (pismo z 17.11.2026, niezależnie od ilości i modelu); przy każdej pozycji jest numer z pisma. Rzeczy spoza listy przeniesiono do zakupów do pokoju nauczycielskiego (dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora). <b>Ceny IKEA liczone z rabatem 10%</b> (obok cena katalogowa). Ceny brutto z {CHECKED}. Kliknij zdjęcie albo nazwę, żeby otworzyć produkt w sklepie.</p>
 <dl class="sum">
   <div class="card g"><dt>Kwota z pisma z 17.11.2026</dt><dd>{zl(kwota)}<small>24 pozycje zgłoszone do miasta</small></dd></div>
-  <div class="card"><dt>Suma zestawienia</dt><dd>{zl(suma)}<small>{len(SEC["pozycje"])} pozycji, ceny brutto</small></dd></div>
+  <div class="card"><dt>Suma zestawienia</dt><dd>{zl(suma)}<small>{len(SEC["pozycje"])} pozycji, brutto, IKEA z rabatem 10%</small></dd></div>
   <div class="card d"><dt>{"Oszczędność względem pisma" if kwota >= suma else "Przekroczenie kwoty z pisma"}</dt><dd>{zl(abs(kwota - suma))}<small>kwota z pisma minus suma zestawienia</small></dd></div>
 </dl>
 <dl class="sum">
-  <div class="card"><dt>Rzeczy z listy zgłoszonej do miasta</dt><dd>{zl(s_on)}<small>{len(on)} pozycji</small></dd></div>
-  <div class="card d"><dt>Rzeczy spoza listy</dt><dd>{zl(s_off)}<small>{len(off)} pozycji: półmiski i część zastawy kawowej</small></dd></div>
+  <div class="card ikea"><dt>W tym IKEA po rabacie 10%</dt><dd>{zl(ikea_g)}<small>rabat {zl(rab_g)} (katalogowo {zl(ikea_g + rab_g)})</small></dd></div>
+  <div class="card g"><dt>Przeniesione do pokoju nauczycielskiego</dt><dd>{zl(s_mv)}<small>{len(MOVED)} pozycji spoza listy, z rabatem IKEA 10%</small></dd></div>
 </dl>
-<nav class="nav">{nav}<a href="#spis"><span>Spis rzeczowy wg pisma</span><b>24 poz.</b></a></nav>
-<div class="legend"><span class="b on">z listy</span> rzecz była na liście zgłoszonej do miasta <span class="b off">spoza listy</span> nowa rzecz, której nie było w piśmie</div>
+<nav class="nav">{nav}<a href="#spis"><span>Spis rzeczowy wg pisma</span><b>24 poz.</b></a><a href="#spoza"><span>Przeniesione do pokoju nauczycielskiego</span><b>{zl(s_mv)}</b></a><a href="#calosc"><span>Podsumowanie całości</span><b>{zl(suma + s_16)}</b></a></nav>
+<div class="legend"><span class="b on">z listy</span> rzecz była na liście zgłoszonej do miasta (wszystkie pozycje pracowni) · rzeczy spoza listy przeniesione do pokoju nauczycielskiego · ceny IKEA z rabatem 10%</div>
 {sekcje_html}
 
 <section id="spis"><h2>Spis rzeczowy: lista zgłoszona do miasta</h2>
@@ -360,10 +392,19 @@ details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; paddin
 <tr class="t"><td></td><td>Razem wg pisma</td><td class="r">{zl(kwota)}</td><td></td><td></td></tr></tbody></table></div>
 </section>
 
-<section id="spoza"><h2>Spoza listy <span class="h2s">{zl(s_off)}</span></h2>
-<p class="sec">Rzeczy, których nie było na liście zgłoszonej do miasta.</p>
-<div class="tw"><table><thead><tr><th></th><th>Produkt</th><th class="r">Ilość</th><th class="r">Razem</th></tr></thead><tbody>{off_rows}
-<tr class="t"><td></td><td>Razem spoza listy</td><td></td><td class="r">{zl(s_off)}</td></tr></tbody></table></div>
+<section id="spoza"><h2>Przeniesione do pokoju nauczycielskiego <span class="h2s">{zl(s_mv)}</span></h2>
+<p class="sec">Rzeczy spoza listy zgłoszonej do miasta przeniesione z pracowni do zakupów do pokoju nauczycielskiego jako <b>dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora</b>. Ceny IKEA z rabatem 10%.</p>
+<div class="tw"><table><thead><tr><th></th><th>Produkt</th><th class="r">Ilość</th><th class="r">Cena za szt.</th><th class="r">Razem</th></tr></thead><tbody>{mv_rows}
+<tr class="t"><td></td><td>Razem (katalogowo {zl(kat_mv)})</td><td></td><td></td><td class="r">{zl(s_mv)}</td></tr></tbody></table></div>
+</section>
+
+<section id="calosc"><h2>Podsumowanie całości</h2>
+<p class="sec">Pracownia gastronomiczna i cały pokój nauczycielski (sala 16 z dodatkowym wyposażeniem). Rabat 10% na wszystkie zakupy z IKEA; pozostałe sklepy bez rabatu. Ceny brutto, bez dostawy i montażu.</p>
+<div class="tw"><table><thead><tr><th>Zakupy</th><th class="r">Cena katalogowa</th><th class="r">Rabat IKEA 10%</th><th class="r">Do zapłaty</th><th class="r">W tym IKEA</th></tr></thead><tbody>
+<tr><td><b>Pracownia gastronomiczna</b><div class="sm">{len(SEC["pozycje"])} pozycji z listy zgłoszonej do miasta; kwota z pisma {zl(kwota)}, oszczędność {zl(kwota - suma)}</div></td><td class="r">{zl(kat_g)}</td><td class="r">−{zl(rab_g)}</td><td class="r"><b>{zl(suma)}</b></td><td class="r">{zl(ikea_g)}</td></tr>
+<tr><td><b>Pokój nauczycielski (sala 16)</b><div class="sm">{len(POKOJ)} pozycji, w tym dodatkowe wyposażenie {zl(s_mv)}</div></td><td class="r">{zl(kat_16)}</td><td class="r">−{zl(rab_16)}</td><td class="r"><b>{zl(s_16)}</b></td><td class="r">{zl(ikea_16)}</td></tr>
+<tr class="t"><td>Razem</td><td class="r">{zl(kat_g + kat_16)}</td><td class="r">−{zl(rab_g + rab_16)}</td><td class="r">{zl(suma + s_16)}</td><td class="r">{zl(ikea_g + ikea_16)}</td></tr>
+</tbody></table></div>
 </section>
 
 <details class="cmp"><summary>Porównanie zastawy na 120 osób: Lubiana, Krosno, Luca a IKEA</summary>
@@ -373,9 +414,9 @@ details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; paddin
 {order1}
 </details>
 
-<p class="foot">Ceny brutto ze stron sklepów z {CHECKED}, bez kosztów dostawy (u IKEA jedno zamówienie przez IKEA dla Firm). Ceny w Media Expert trzeba potwierdzić przy zamówieniu; kody rabatowe mają krótki termin. Strona robocza do wglądu.</p>
+<p class="foot">Ceny brutto ze stron sklepów z {CHECKED}, bez kosztów dostawy (u IKEA jedno zamówienie przez IKEA dla Firm, rabat 10% od cen katalogowych). Ceny w Media Expert trzeba potwierdzić przy zamówieniu; kody rabatowe mają krótki termin. Strona robocza do wglądu.</p>
 </div></body></html>
 '''
 Path(SLUG).mkdir(exist_ok=True)
 Path(SLUG, "index.html").write_text(page, encoding="utf-8")
-print(f"Suma: {zl(suma)} | pismo: {zl(kwota)} | z listy: {zl(s_on)} | spoza: {zl(s_off)} | porównanie Lubiana {zl(tot_cur)} vs IKEA {zl(tot_ikea)}")
+print(f"Pracownia: {zl(suma)} (kat. {zl(kat_g)}, rabat {zl(rab_g)}) | pismo {zl(kwota)} | przeniesione {zl(s_mv)} | pokój 16: {zl(s_16)} (kat. {zl(kat_16)}, rabat {zl(rab_16)}) | razem {zl(suma + s_16)} | porównanie Lubiana {zl(tot_cur)} vs IKEA {zl(tot_ikea)}")

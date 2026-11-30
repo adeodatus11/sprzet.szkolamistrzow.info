@@ -14,7 +14,8 @@ export const pokoj16 = {
     "Jadalnia",
     "Wypoczynek",
     "Centrum dowodzenia (ekran dotykowy na ścianie przy drzwiach, obok bizhuba)",
-    "Tablice na ścianach (ściany i zieleń poza zakupem)"
+    "Tablice na ścianach (ściany i zieleń poza zakupem)",
+    "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora"
   ],
   "pozycje": [
     {
@@ -636,6 +637,104 @@ export const pokoj16 = {
       "link": "https://www.castorama.pl/departments/tablica-korkowa-allboards-80x60-cm-rama-drewniana-naturalna-1-szt-/5902622416694_CAPL.prd",
       "uwagi": "Tylko online, dostępność potwierdzić w koszyku",
       "zdjecie": "assets/pokoj16/ogl_rog.jpg"
+    },
+    {
+      "id": "polmisek_36",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Półmisek",
+      "nazwa": "IKEA 365+ półmisek, biały, 36 × 20 cm",
+      "ilosc": 2,
+      "cena_szt": 29.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-00607367/",
+      "uwagi": "2 szt. do podawania przekąsek i ciast. Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/polmisek_36.jpg"
+    },
+    {
+      "id": "polmisek_27",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Półmisek",
+      "nazwa": "IKEA 365+ półmisek, biały, 27 × 15 cm",
+      "ilosc": 2,
+      "cena_szt": 19.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-70607364/",
+      "uwagi": "2 szt. do podawania przekąsek i ciast. Nr art. 706.073.64. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/polmisek_27.jpg"
+    },
+    {
+      "id": "kubek_varde",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Kubek do kawy z mlekiem",
+      "nazwa": "IKEA VÄRDERA kubek, biały, 30 cl",
+      "ilosc": 24,
+      "cena_szt": 9.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/vaerdera-kubek-bialy-10277366/",
+      "uwagi": "24 szt.: na 24 osoby. Nr art. 102.773.66. Ta sama seria co filiżanki VÄRDERA; bez spodka. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/kubek_varde.jpg"
+    },
+    {
+      "id": "espresso",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Filiżanka do espresso ze spodkiem",
+      "nazwa": "IKEA 365+ filiżanka ze spodkiem do espresso, biała, 6 cl",
+      "ilosc": 24,
+      "cena_szt": 9.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-filizanka-ze-spodkiem-do-espresso-bialy-10283409/",
+      "uwagi": "24 szt.: na 24 osoby. Nr art. 102.834.09. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/espresso.jpg"
+    },
+    {
+      "id": "czajniczek",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Czajniczek do herbaty",
+      "nazwa": "IKEA LYSRÄKA czajniczek, biały, 0,8 l",
+      "ilosc": 8,
+      "cena_szt": 49.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/lysraeka-czajniczek-bialy-50621912/",
+      "uwagi": "8 szt. × 0,8 l: 1 czajniczek na 3 osoby; sitko na liście herbaty. Nr art. 506.219.12. Zmywać ręcznie. Zastępuje szklany SKÄLRYTA. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/czajniczek.jpg"
+    },
+    {
+      "id": "termos",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Termos",
+      "nazwa": "IKEA UNDERLÄTTA termos, czarny, 1,2 l",
+      "ilosc": 8,
+      "cena_szt": 99.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/underlaetta-termos-czarny-30360232/",
+      "uwagi": "8 szt. × 1,2 l: kawa, gorąca woda. Nr art. 303.602.32. Zmywać ręcznie. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/termos.jpg"
+    },
+    {
+      "id": "dzbanek",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Dzbanek z pokrywką",
+      "nazwa": "IKEA 365+ dzbanek z pokrywką, szkło bezbarwne/korek, 1,5 l",
+      "ilosc": 8,
+      "cena_szt": 24.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-dzbanek-z-pokrywka-szklo-bezbarwne-korek-50279721/",
+      "uwagi": "8 szt. × 1,5 l: woda, soki. Nr art. 502.797.21. Szkło można myć w zmywarce, pokrywkę ręcznie. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/dzbanek.jpg"
+    },
+    {
+      "id": "dzbanek_mleko",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Dzbanek na mleko",
+      "nazwa": "IKEA MÅTTLIG dzbanek do spieniania mleka, stal nierdzewna, 0,5 l",
+      "ilosc": 2,
+      "cena_szt": 29.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/mattlig-dzbanek-do-spieniania-mleka-stal-nierdz-50149843/",
+      "uwagi": "2 szt. × 0,5 l: mleko do kawy. Nr art. 501.498.43. Można myć w zmywarce. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "zdjecie": "assets/pokoj16/dzbanek_mleko.jpg"
     }
-  ]
+  ],
+  "rabat_ikea": 0.1,
+  "rabat_ikea_opis": "Rabat 10% na wszystkie zakupy z IKEA; ceny katalogowe z ikea.com/pl."
 };

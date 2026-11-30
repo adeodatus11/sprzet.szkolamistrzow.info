@@ -639,34 +639,37 @@ document.getElementById("chk-table").innerHTML =
 const PHOTO = window.pokoj16Photos || {};
 const photoCell = (c) => `<td class="photo-cell">${PHOTO[c.k] ? `<a class="photo" href="${esc(c.url || PHOTO[c.k])}" target="_blank" rel="noopener"><img src="${PHOTO[c.k]}" alt="${esc(c.name)}: zdjęcie poglądowe" decoding="async" /></a>` : ""}</td>`;
 
+// Rabat IKEA z pokoj16-data.js (przekazany przez app.js), np. 0.1 = 10%; cena za sztukę po rabacie zaokrąglona do grosza.
+const RABAT_IKEA = window.pokoj16RabatIkea || 0;
+const unitPrice = (c) => (c.shop === IKEA && RABAT_IKEA ? Math.round(c.price * (1 - RABAT_IKEA) * 100) / 100 : c.price);
 function costTable() {
-  let rows = "", sum = 0, sumIkea = 0;
+  let rows = "", sum = 0, sumIkea = 0, sumIkeaCat = 0;
   const IKEA_ROWS = [];
   for (const [z, zname] of Object.entries(ZONES)) {
     const items = C.filter((c) => c.z === z);
     if (!items.length) continue;
     rows += `<tr class="zone-row"><td colspan="8">${esc(zname)}</td></tr>`;
     items.forEach((c) => {
-      const val = c.price && !c.outside ? c.price * c.qty : null;
-      if (val != null) { sum += val; if (c.shop === IKEA) sumIkea += val; }
+      const val = c.price && !c.outside ? unitPrice(c) * c.qty : null;
+      if (val != null) { sum += val; if (c.shop === IKEA) { sumIkea += val; sumIkeaCat += c.price * c.qty; } }
       const link = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name);
       const alt = (c.alt || []).map((a) => `<div class="alt">Zamiennik: <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a> · ${a.price ? fmt(a.price) : "cena na zapytanie"}</div>`).join("");
       const av = c.shop === IKEA && !c.outside ? "stan 24.11: w sprzedaży, nie wycofany, wysoki stan magazynowy" : c.avail ? "stan 24.11: " + c.avail : "";
       const meta = [c.sku && `nr ${esc(c.sku)}`, c.shop && esc(c.shop), av && `<span class="av">${esc(av)}</span>`, c.src && esc(c.src)].filter(Boolean).join(" · ");
-      rows += `<tr${c.outside ? ' class="out"' : ""}><td class="mono">${CAT[c.k].n}</td>${photoCell(c)}<td class="item-cell">${link}<div class="meta">${meta}</div>${alt}</td><td>${esc(c.dims)}</td><td class="num">${c.qty}</td><td class="num">${c.price && !c.outside ? fmt(c.price) : "–"}</td><td class="num">${val != null ? fmt(val) : "–"}</td><td><span class="pill ${c.status[0]}">${esc(c.status[1])}</span></td></tr>`;
+      rows += `<tr${c.outside ? ' class="out"' : ""}><td class="mono">${CAT[c.k].n}</td>${photoCell(c)}<td class="item-cell">${link}<div class="meta">${meta}</div>${alt}</td><td>${esc(c.dims)}</td><td class="num">${c.qty}</td><td class="num">${c.price && !c.outside ? (unitPrice(c) !== c.price ? `<s class="cat">${fmt(c.price)}</s><br>${fmt(unitPrice(c))}` : fmt(c.price)) : "–"}</td><td class="num">${val != null ? fmt(val) : "–"}</td><td><span class="pill ${c.status[0]}">${esc(c.status[1])}</span></td></tr>`;
     });
   }
   rows += `<tr class="zone-row"><td colspan="8">Usługi (do oferty)</td></tr>
     <tr><td class="mono">–</td><td></td><td class="item-cell">Dostawa i montaż mebli IKEA (IKEA dla Firm), montaż aneksu z podłączeniem wody<div class="meta">wycena przez IKEA dla Firm lub lokalnego montażystę</div></td><td>–</td><td class="num">1</td><td class="num">–</td><td class="num">–</td><td><span class="pill warn">Poprosić o ofertę</span></td></tr>
     <tr><td class="mono">–</td><td></td><td class="item-cell">Dostawa szaf skrytkowych i niszczarki<div class="meta">Kupmeble i Morele: koszt wg koszyka</div></td><td>–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td><span class="pill mute">Sprawdzić w koszyku</span></td></tr>`;
   document.getElementById("list-table").innerHTML = `<thead><tr><th>Nr</th><th>Zdjęcie</th><th>Produkt i sklep</th><th>Wymiary / wariant</th><th class="num">Ilość</th><th class="num">Cena brutto</th><th class="num">Wartość</th><th>Status</th></tr></thead><tbody>${rows}
-    <tr class="total"><td></td><td></td><td colspan="4">Razem do zapłaty (brutto, bez dostawy i montażu)</td><td class="num">${fmt(sum)}</td><td></td></tr></tbody>`;
-  const kitchen = C.filter((c) => c.z === "kitchen" && c.price && !c.outside).reduce((s, c) => s + c.price * c.qty, 0);
+    <tr class="total"><td></td><td></td><td colspan="4">Razem do zapłaty (brutto${RABAT_IKEA ? `, IKEA z rabatem ${Math.round(RABAT_IKEA * 100)}%` : ""}, bez dostawy i montażu)</td><td class="num">${fmt(sum)}</td><td></td></tr></tbody>`;
+  const kitchen = C.filter((c) => c.z === "kitchen" && c.price && !c.outside).reduce((s, c) => s + unitPrice(c) * c.qty, 0);
   document.getElementById("cost-sum").innerHTML = `
     <div><dt>Razem do zapłaty</dt><dd>${fmt(sum)}<small>meble, aneks, tablice i centrum dowodzenia, brutto, bez dostawy i montażu</small></dd></div>
-    <div><dt>W tym IKEA</dt><dd>${fmt(sumIkea)}<small>jedno zamówienie, można poprosić IKEA dla Firm o fakturę i montaż</small></dd></div>
+    <div><dt>W tym IKEA</dt><dd>${fmt(sumIkea)}<small>${RABAT_IKEA ? `po rabacie ${Math.round(RABAT_IKEA * 100)}% (katalogowo ${fmt(sumIkeaCat)}, rabat ${fmt(sumIkeaCat - sumIkea)}); ` : ""}jedno zamówienie, można poprosić IKEA dla Firm o fakturę i montaż</small></dd></div>
     <div><dt>W tym inne sklepy</dt><dd>${fmt(sum - sumIkea)}<small>szafy skrytkowe (Kupmeble), komputer (AMSO Wrocław), ekran, uchwyt, kable i niszczarka (Morele), tablice magnetyczne i korkowe (Castorama)</small></dd></div>
-    <div><dt>W tym centrum dowodzenia</dt><dd>${fmt(C.filter((c) => c.z === "cmd").reduce((s, c) => s + c.price * c.qty, 0))}<small>ekran dotykowy 27″ Full HD na stałym uchwycie, komputer poleasingowy Lenovo M70s, kable DisplayPort, USB i HDMI</small></dd></div>
+    <div><dt>W tym centrum dowodzenia</dt><dd>${fmt(C.filter((c) => c.z === "cmd").reduce((s, c) => s + unitPrice(c) * c.qty, 0))}<small>ekran dotykowy 27″ Full HD na stałym uchwycie, komputer poleasingowy Lenovo M70s, kable DisplayPort, USB i HDMI</small></dd></div>
     <div><dt>W tym aneks kuchenny</dt><dd>${fmt(kitchen)}<small>4 szafki dolne i 4 wiszące, blat 240 z panelem LYSEKIL, zlew, bateria z wyciąganą wylewką</small></dd></div>`;
 }
 costTable();

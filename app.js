@@ -15,9 +15,9 @@ import {
   standardControlTasks,
   statusLabels,
   unresolvedItems,
-} from "./equipment-data.js?v=202611301731";
-import { zakupyListopad } from "./zakupy-data.js?v=202611301731";
-import { pokoj16 } from "./pokoj16-data.js?v=202611301731";
+} from "./equipment-data.js?v=202611301828";
+import { zakupyListopad } from "./zakupy-data.js?v=202611301828";
+import { pokoj16 } from "./pokoj16-data.js?v=202611301828";
 import {
   nis2Annex,
   nis2Deadlines,
@@ -30,7 +30,7 @@ import {
   nis2Sources,
   nis2Summary,
   nis2Updated,
-} from "./nis2-data.js?v=202611301731";
+} from "./nis2-data.js?v=202611301828";
 
 const els = {
   stats: document.querySelector("#stats"),
@@ -903,7 +903,7 @@ const shopPriceLine = (item, sheet) => {
   if (sheet.ceny === "netto") {
     return item.vat === 0
       ? `${zl(item.cena_szt_netto)} za szt., VAT 0%: taka cena zostanie poniesiona`
-      : `${zl(item.cena_szt_brutto)} za szt. z VAT ${Math.round(item.vat * 100)}%: taka cena zostanie poniesiona`;
+      : `${zl(item.cena_szt_brutto)} za szt. z VAT ${Math.round(item.vat * 100)}%${item.rabat ? ` po rabacie IKEA ${Math.round(item.rabat * 100)}% (cena katalogowa ${zl(item.cena_katalogowa_brutto)})` : ""}: taka cena zostanie poniesiona`;
   }
   return `${zl(item.cena_szt_brutto)} za szt.`;
 };
@@ -967,9 +967,12 @@ const shopBudgetHtml = (section) => {
   if (section.kwota_pisma == null) return "";
   const pay = shopTotals(section).pay;
   const diff = Math.round((section.kwota_pisma - pay) * 100) / 100;
+  const discounted = section.pozycje.filter((item) => item.rabat && item.cena_katalogowa_brutto != null);
+  const discount = discounted.reduce((sum, item) => sum + Math.round((item.cena_katalogowa_brutto * item.ilosc - item.wartosc_brutto) * 100), 0) / 100;
   return `<div class="shop-budget">
     <div><span>${escapeHtml(section.kwota_pisma_opis ?? "Kwota z pisma")}</span><strong>${zl(section.kwota_pisma)}</strong></div>
-    <div><span>Suma pozycji po zmianach</span><strong>${zl(pay)}</strong></div>
+    <div><span>Suma pozycji po zmianach${discounted.length ? ` (z rabatem IKEA ${Math.round(discounted[0].rabat * 100)}%)` : ""}</span><strong>${zl(pay)}</strong></div>
+    ${discounted.length ? `<div><span>W tym rabat IKEA ${Math.round(discounted[0].rabat * 100)}%</span><strong>${zl(discount)}</strong></div>` : ""}
     <div class="${diff >= 0 ? "is-saving" : "is-over"}"><span>${diff >= 0 ? "Oszczędność względem pisma" : "Brakuje względem pisma"}</span><strong>${zl(Math.abs(diff))}</strong></div>
     ${section.kwota_pisma_uwagi ? `<p>${escapeHtml(section.kwota_pisma_uwagi)}</p>` : ""}
   </div>`;
@@ -1056,12 +1059,21 @@ const renderShoppingPrint = () => {
 };
 
 // Plan sali 16 to osobna, ciężka strona (model 3D): ładujemy ją dopiero przy pierwszym wejściu w zakładkę.
-const r16Value = (item) => Math.round(item.cena_szt * item.ilosc * 100) / 100;
+// Rabat IKEA (pokoj16.rabat_ikea, np. 0.1 = 10%) na pozycje z IKEA: cena za sztukę po rabacie zaokrąglona do grosza.
+const r16IsIkea = (item) => /IKEA/.test(item.sklep ?? "");
+const r16Unit = (item) => (pokoj16.rabat_ikea && r16IsIkea(item)
+  ? Math.round(item.cena_szt * (1 - pokoj16.rabat_ikea) * 100) / 100
+  : item.cena_szt);
+const r16Value = (item) => Math.round(r16Unit(item) * item.ilosc * 100) / 100;
 const r16Total = (items) => items.reduce((sum, item) => sum + r16Value(item), 0);
+const r16CatalogTotal = (items) => items.reduce((sum, item) => sum + Math.round(item.cena_szt * item.ilosc * 100) / 100, 0);
+const r16PriceHtml = (item) => (r16Unit(item) !== item.cena_szt
+  ? `<s class="r16-catalog">${zl(item.cena_szt)}</s> ${zl(r16Unit(item))}<span class="r16-discount">rabat ${Math.round(pokoj16.rabat_ikea * 100)}%</span>`
+  : zl(item.cena_szt));
 
 // Zdjęcie poglądowe z oferty (pole zdjecie, uzupełniane skryptem tools/fetch-product-images.mjs); bez zdjęcia: link do oferty.
 // Znacznik wersji plików (zmienia go tools/bump-version.mjs), żeby po publikacji przeglądarka nie brała starych plików z pamięci podręcznej.
-const ASSET_VERSION = "202611301731";
+const ASSET_VERSION = "202611301828";
 const withVersion = (url) => `${url}?v=${ASSET_VERSION}`;
 
 const r16Photo = (item) => (item.zdjecie
@@ -1078,7 +1090,7 @@ const r16Row = (item) => `
       ${(item.zamienniki ?? []).map((alt) => `<span class="r16-alt">Zamiennik: <a href="${escapeHtml(alt.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(alt.nazwa)}</a>${alt.cena != null ? ` (${zl(alt.cena)})` : ""}</span>`).join("")}
     </td>
     <td class="r16-num">${item.ilosc}</td>
-    <td class="r16-num">${zl(item.cena_szt)}</td>
+    <td class="r16-num">${r16PriceHtml(item)}</td>
     <td class="r16-num"><strong>${zl(r16Value(item))}</strong></td>
     <td class="r16-shop">${escapeHtml(item.sklep)}</td>
   </tr>
@@ -1086,8 +1098,14 @@ const r16Row = (item) => `
 
 const renderRoom16List = () => {
   const items = pokoj16.pozycje;
+  const ikea = items.filter(r16IsIkea);
+  const rabat = r16CatalogTotal(ikea) - r16Total(ikea);
   const tiles = [
-    ["total", "Razem do zapłaty (brutto)", zl(r16Total(items))],
+    ["total", pokoj16.rabat_ikea ? `Razem do zapłaty (brutto, z rabatem IKEA ${Math.round(pokoj16.rabat_ikea * 100)}%)` : "Razem do zapłaty (brutto)", zl(r16Total(items))],
+    ...(pokoj16.rabat_ikea ? [
+      ["ikea", `W tym IKEA po rabacie (katalogowo ${zl(r16CatalogTotal(ikea))})`, zl(r16Total(ikea))],
+      ["discount", `Rabat IKEA ${Math.round(pokoj16.rabat_ikea * 100)}%`, zl(rabat)],
+    ] : []),
     ["count", "Pozycji", items.length],
   ];
   document.querySelector("#room16Totals").innerHTML = tiles.map(([key, label, value]) => `
@@ -1138,6 +1156,7 @@ const loadScript = (src) => new Promise((resolve) => {
 const loadRoom16Plan = () => {
   if (room16PlanRequested) return;
   room16PlanRequested = true;
+  window.pokoj16RabatIkea = pokoj16.rabat_ikea ?? 0;
   window.pokoj16Photos = Object.fromEntries(pokoj16.pozycje.filter((item) => item.zdjecie).map((item) => [item.id, withVersion(item.zdjecie)]));
   loadScript(THREE_URL).then(() => loadScript(withVersion("pokoj16-plan.js")));
 };
@@ -1154,11 +1173,11 @@ const renderRoom16Print = () => {
     <h1>Pokój nauczycielski, sala 16: lista zakupów</h1>
     <div class="print-meta">
       <div><strong>Ceny brutto sprawdzone:</strong> ${escapeHtml(pokoj16.sprawdzono)}</div>
-      <div><strong>Razem do zapłaty:</strong> ${escapeHtml(zl(r16Total(pokoj16.pozycje)))}</div>
+      <div><strong>Razem do zapłaty:</strong> ${escapeHtml(zl(r16Total(pokoj16.pozycje)))}${pokoj16.rabat_ikea ? ` (z rabatem IKEA ${Math.round(pokoj16.rabat_ikea * 100)}%)` : ""}</div>
     </div>
     ${pokoj16.grupy.map((group) => {
       const rows = pokoj16.pozycje.filter((item) => item.grupa === group);
-      return rows.length ? printSection(`${group} (${zl(r16Total(rows))})`, listItems(rows.map((item) => `${item.rodzaj}: ${item.nazwa}; ${item.ilosc} szt. × ${zl(item.cena_szt)} = ${zl(r16Value(item))}; ${item.sklep}; ${item.link}`))) : "";
+      return rows.length ? printSection(`${group} (${zl(r16Total(rows))})`, listItems(rows.map((item) => `${item.rodzaj}: ${item.nazwa}; ${item.ilosc} szt. × ${zl(r16Unit(item))}${r16Unit(item) !== item.cena_szt ? ` (katalogowo ${zl(item.cena_szt)}, rabat ${Math.round(pokoj16.rabat_ikea * 100)}%)` : ""} = ${zl(r16Value(item))}; ${item.sklep}; ${item.link}`))) : "";
     }).join("")}
   `;
 };

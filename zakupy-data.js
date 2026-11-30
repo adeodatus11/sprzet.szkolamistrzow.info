@@ -569,10 +569,10 @@ export const zakupyListopad = {
               "produkt": "IKEA VARDAGEN talerz, biały, 27 cm",
               "parametry": "Porcelana skaleniowa, klasyczny kształt z rantem; do zmywarki i mikrofali; na 120 osób (z zapasem)",
               "ilosc": 120,
-              "cena_szt_netto": 12.19,
+              "cena_szt_netto": 10.97,
               "vat": 0.23,
-              "cena_szt_brutto": 14.99,
-              "wartosc_brutto": 1798.8,
+              "cena_szt_brutto": 13.49,
+              "wartosc_brutto": 1618.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -591,7 +591,10 @@ export const zakupyListopad = {
                 "poz": "8",
                 "nazwa": "Talerz obiadowy płytki (Lubiana Kaszub/Hel 26,5 cm)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "120 szt.: na 120 osób",
+              "cena_katalogowa_brutto": 14.99,
+              "rabat": 0.1
             },
             {
               "lp": 8,
@@ -599,10 +602,10 @@ export const zakupyListopad = {
               "produkt": "IKEA VARDAGEN talerz głęboki, biały, 25 cm",
               "parametry": "Porcelana skaleniowa, klasyczny rant, 0,3 l; na 120 osób (z zapasem)",
               "ilosc": 120,
-              "cena_szt_netto": 12.19,
+              "cena_szt_netto": 10.97,
               "vat": 0.23,
-              "cena_szt_brutto": 14.99,
-              "wartosc_brutto": 1798.8,
+              "cena_szt_brutto": 13.49,
+              "wartosc_brutto": 1618.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -621,7 +624,10 @@ export const zakupyListopad = {
                 "poz": "9",
                 "nazwa": "Talerz obiadowy głęboki (Lubiana Kaszub/Hel 22,5 cm)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "120 szt.: na 120 osób",
+              "cena_katalogowa_brutto": 14.99,
+              "rabat": 0.1
             },
             {
               "lp": 9,
@@ -629,10 +635,10 @@ export const zakupyListopad = {
               "produkt": "IKEA VARDAGEN talerzyk deserowy, biały, 22 cm",
               "parametry": "Porcelana skaleniowa, klasyczny rant; na 120 osób (z zapasem)",
               "ilosc": 120,
-              "cena_szt_netto": 10.56,
+              "cena_szt_netto": 9.5,
               "vat": 0.23,
-              "cena_szt_brutto": 12.99,
-              "wartosc_brutto": 1558.8,
+              "cena_szt_brutto": 11.69,
+              "wartosc_brutto": 1402.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -651,7 +657,10 @@ export const zakupyListopad = {
                 "poz": "10",
                 "nazwa": "Talerz deserowy (Lubiana Kaszub/Hel 19 cm)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "120 szt.: na 120 osób",
+              "cena_katalogowa_brutto": 12.99,
+              "rabat": 0.1
             },
             {
               "lp": 10,
@@ -659,10 +668,10 @@ export const zakupyListopad = {
               "produkt": "IKEA 365+ miska, zaokrąglone boki, biała, 13 cm",
               "parametry": "Porcelana skaleniowa, 0,4 l; mała miska obiadowa zamiast bulionówki ze spodkiem; na 120 osób (z zapasem)",
               "ilosc": 120,
-              "cena_szt_netto": 4.87,
+              "cena_szt_netto": 4.38,
               "vat": 0.23,
-              "cena_szt_brutto": 5.99,
-              "wartosc_brutto": 718.8,
+              "cena_szt_brutto": 5.39,
+              "wartosc_brutto": 646.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -681,7 +690,10 @@ export const zakupyListopad = {
                 "poz": "11",
                 "nazwa": "Bulionówka 300 ml (Lubiana Kaszub/Hel)",
                 "zmiana": "zamiast bulionówki: miska obiadowa IKEA"
-              }
+              },
+              "na_ile_osob": "120 szt.: na 120 osób",
+              "cena_katalogowa_brutto": 5.99,
+              "rabat": 0.1
             },
             {
               "lp": 11,
@@ -689,10 +701,10 @@ export const zakupyListopad = {
               "produkt": "IKEA VÄRDERA filiżanka ze spodkiem do kawy, biała, 20 cl",
               "parametry": "Porcelana skaleniowa, 200 ml, spodek 15 cm w komplecie; na 120 osób (z zapasem)",
               "ilosc": 120,
-              "cena_szt_netto": 14.63,
+              "cena_szt_netto": 13.16,
               "vat": 0.23,
-              "cena_szt_brutto": 17.99,
-              "wartosc_brutto": 2158.8,
+              "cena_szt_brutto": 16.19,
+              "wartosc_brutto": 1942.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -711,7 +723,10 @@ export const zakupyListopad = {
                 "poz": "13, 14",
                 "nazwa": "Filiżanka 200 ml i spodek 15 cm (Lubiana Kaszub/Hel)",
                 "zmiana": "inny producent: IKEA, spodek w komplecie"
-              }
+              },
+              "na_ile_osob": "120 szt. (filiżanka + spodek): na 120 osób",
+              "cena_katalogowa_brutto": 17.99,
+              "rabat": 0.1
             },
             {
               "lp": 12,
@@ -719,10 +734,10 @@ export const zakupyListopad = {
               "produkt": "IKEA 365+ szklanka, szkło bezbarwne, 30 cl – opak. 6 szt.",
               "parametry": "Szkło hartowane, 300 ml, do zmywarki; 20 opak. = 120 szt. (na 120 osób)",
               "ilosc": 20,
-              "cena_szt_netto": 20.32,
+              "cena_szt_netto": 18.28,
               "vat": 0.23,
-              "cena_szt_brutto": 24.99,
-              "wartosc_brutto": 499.8,
+              "cena_szt_brutto": 22.49,
+              "wartosc_brutto": 449.8,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -741,7 +756,10 @@ export const zakupyListopad = {
                 "poz": "15",
                 "nazwa": "Szklanka 300 ml (Krosno Basic)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "20 opak. × 6 szt. = 120 szklanek: na 120 osób",
+              "cena_katalogowa_brutto": 24.99,
+              "rabat": 0.1
             },
             {
               "lp": 13,
@@ -749,10 +767,10 @@ export const zakupyListopad = {
               "produkt": "IKEA MARTORP komplet sztućców, 30 szt., stal nierdzewna",
               "parametry": "Po 6 szt.: łyżka, widelec, nóż, łyżeczka, widelec do ciast; 20 kompletów = po 120 szt. każdego rodzaju (na 120 osób)",
               "ilosc": 20,
-              "cena_szt_netto": 104.88,
+              "cena_szt_netto": 94.39,
               "vat": 0.23,
-              "cena_szt_brutto": 129.0,
-              "wartosc_brutto": 2580.0,
+              "cena_szt_brutto": 116.1,
+              "wartosc_brutto": 2322.0,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -771,7 +789,10 @@ export const zakupyListopad = {
                 "poz": "16–20",
                 "nazwa": "Sztućce Luca: łyżka, widelec, nóż, łyżeczka, widelczyk deserowy",
                 "zmiana": "inny producent: komplety IKEA MARTORP"
-              }
+              },
+              "na_ile_osob": "20 kompletów × 6 nakryć = po 120 łyżek, widelców, noży, łyżeczek i widelczyków: na 120 osób",
+              "cena_katalogowa_brutto": 129.0,
+              "rabat": 0.1
             },
             {
               "lp": 14,
@@ -838,7 +859,8 @@ export const zakupyListopad = {
                 "poz": "22",
                 "nazwa": "Podgrzewacz gastronomiczny Technica GN 1/1",
                 "zmiana": "ten sam produkt"
-              }
+              },
+              "na_ile_osob": "2 zestawy × 2 szt. = 4 podgrzewacze GN 1/1"
             },
             {
               "lp": 16,
@@ -846,10 +868,10 @@ export const zakupyListopad = {
               "produkt": "IKEA ARV BRÖLLOP patera z pokrywą, szkło bezbarwne, 29 cm",
               "parametry": "Patera na nóżce ze szklaną pokrywą (klosz) – wg pisma 4 szt.",
               "ilosc": 4,
-              "cena_szt_netto": 48.77,
+              "cena_szt_netto": 43.89,
               "vat": 0.23,
-              "cena_szt_brutto": 59.99,
-              "wartosc_brutto": 239.96,
+              "cena_szt_brutto": 53.99,
+              "wartosc_brutto": 215.96,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -868,7 +890,10 @@ export const zakupyListopad = {
                 "poz": "23",
                 "nazwa": "Patera na ciasto (Rita Lubiana 30 cm)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "4 szt. (jak w piśmie)",
+              "cena_katalogowa_brutto": 59.99,
+              "rabat": 0.1
             },
             {
               "lp": 17,
@@ -876,10 +901,10 @@ export const zakupyListopad = {
               "produkt": "IKEA DRAGON łopatka do ciasta, stal nierdzewna, 25 cm",
               "parametry": "Stal nierdzewna – wg pisma 4 szt.",
               "ilosc": 4,
-              "cena_szt_netto": 16.25,
+              "cena_szt_netto": 14.63,
               "vat": 0.23,
-              "cena_szt_brutto": 19.99,
-              "wartosc_brutto": 79.96,
+              "cena_szt_brutto": 17.99,
+              "wartosc_brutto": 71.96,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -898,60 +923,21 @@ export const zakupyListopad = {
                 "poz": "24",
                 "nazwa": "Łopatka do tortu (THSL 250 mm)",
                 "zmiana": "inny producent: IKEA"
-              }
+              },
+              "na_ile_osob": "4 szt. (jak w piśmie)",
+              "cena_katalogowa_brutto": 19.99,
+              "rabat": 0.1
             },
             {
               "lp": 18,
-              "kategoria": "Półmisek",
-              "produkt": "IKEA 365+ półmisek, biały, 36 × 20 cm",
-              "parametry": "Porcelana skaleniowa; do wykładania potraw",
-              "ilosc": 2,
-              "cena_szt_netto": 24.38,
-              "vat": 0.23,
-              "cena_szt_brutto": 29.99,
-              "wartosc_brutto": 59.98,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-00607367/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 19,
-              "kategoria": "Półmisek",
-              "produkt": "IKEA 365+ półmisek, biały, 27 × 15 cm",
-              "parametry": "Porcelana skaleniowa; do wykładania potraw",
-              "ilosc": 2,
-              "cena_szt_netto": 16.25,
-              "vat": 0.23,
-              "cena_szt_brutto": 19.99,
-              "wartosc_brutto": 39.98,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-70607364/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 706.073.64.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 20,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA VÄRDERA filiżanka ze spodkiem do kawy, biała, 20 cl",
               "parametry": "Zastawa kawowa na 24 osoby; porcelana skaleniowa",
               "ilosc": 24,
-              "cena_szt_netto": 14.63,
+              "cena_szt_netto": 13.16,
               "vat": 0.23,
-              "cena_szt_brutto": 17.99,
-              "wartosc_brutto": 431.76,
+              "cena_szt_brutto": 16.19,
+              "wartosc_brutto": 388.56,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -964,60 +950,21 @@ export const zakupyListopad = {
                 "poz": "13",
                 "nazwa": "Filiżanka 200 ml ze spodkiem",
                 "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              }
+              },
+              "na_ile_osob": "24 szt.: na 24 osoby",
+              "cena_katalogowa_brutto": 17.99,
+              "rabat": 0.1
             },
             {
-              "lp": 21,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA VÄRDERA kubek, biały, 30 cl",
-              "parametry": "Większa filiżanka na kawę z mlekiem; porcelana skaleniowa",
-              "ilosc": 24,
-              "cena_szt_netto": 8.12,
-              "vat": 0.23,
-              "cena_szt_brutto": 9.99,
-              "wartosc_brutto": 239.76,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/vaerdera-kubek-bialy-10277366/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 102.773.66. Ta sama seria co filiżanki VÄRDERA; bez spodka.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 22,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA 365+ filiżanka ze spodkiem do espresso, biała, 6 cl",
-              "parametry": "Porcelana skaleniowa",
-              "ilosc": 24,
-              "cena_szt_netto": 8.12,
-              "vat": 0.23,
-              "cena_szt_brutto": 9.99,
-              "wartosc_brutto": 239.76,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/ikea-365-filizanka-ze-spodkiem-do-espresso-bialy-10283409/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 102.834.09.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 23,
+              "lp": 19,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA VARDAGEN talerzyk do ciasta, biały, 22 cm",
               "parametry": "Porcelana skaleniowa, klasyczny rant",
               "ilosc": 24,
-              "cena_szt_netto": 10.56,
+              "cena_szt_netto": 9.5,
               "vat": 0.23,
-              "cena_szt_brutto": 12.99,
-              "wartosc_brutto": 311.76,
+              "cena_szt_brutto": 11.69,
+              "wartosc_brutto": 280.56,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -1030,18 +977,21 @@ export const zakupyListopad = {
                 "poz": "10",
                 "nazwa": "Talerz deserowy",
                 "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              }
+              },
+              "na_ile_osob": "24 szt.: na 24 osoby",
+              "cena_katalogowa_brutto": 12.99,
+              "rabat": 0.1
             },
             {
-              "lp": 24,
+              "lp": 20,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA DRAGON widelec do sałatek/deserów, stal nierdzewna, 16 cm – opak. 6 szt.",
               "parametry": "4 opak. = 24 widelczyki do ciasta",
               "ilosc": 4,
-              "cena_szt_netto": 16.25,
+              "cena_szt_netto": 14.63,
               "vat": 0.23,
-              "cena_szt_brutto": 19.99,
-              "wartosc_brutto": 79.96,
+              "cena_szt_brutto": 17.99,
+              "wartosc_brutto": 71.96,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -1054,102 +1004,21 @@ export const zakupyListopad = {
                 "poz": "20",
                 "nazwa": "Widelczyk deserowy",
                 "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              }
+              },
+              "na_ile_osob": "4 opak. × 6 szt. = 24 widelczyki: na 24 osoby",
+              "cena_katalogowa_brutto": 19.99,
+              "rabat": 0.1
             },
             {
-              "lp": 25,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA LYSRÄKA czajniczek, biały, 0,8 l",
-              "parametry": "Kamionka; sitko zatrzymuje liście herbaty w czajniczku",
-              "ilosc": 8,
-              "cena_szt_netto": 40.64,
-              "vat": 0.23,
-              "cena_szt_brutto": 49.99,
-              "wartosc_brutto": 399.92,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/lysraeka-czajniczek-bialy-50621912/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 506.219.12. Zmywać ręcznie. Zastępuje szklany SKÄLRYTA.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 26,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA UNDERLÄTTA termos, czarny, 1,2 l",
-              "parametry": "Na gorącą wodę / kawę / herbatę",
-              "ilosc": 8,
-              "cena_szt_netto": 81.29,
-              "vat": 0.23,
-              "cena_szt_brutto": 99.99,
-              "wartosc_brutto": 799.92,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/underlaetta-termos-czarny-30360232/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 303.602.32. Zmywać ręcznie.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 27,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA 365+ dzbanek z pokrywką, szkło bezbarwne/korek, 1,5 l",
-              "parametry": "Na wodę / soki; pokrywka z korka",
-              "ilosc": 8,
-              "cena_szt_netto": 20.32,
-              "vat": 0.23,
-              "cena_szt_brutto": 24.99,
-              "wartosc_brutto": 199.92,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/ikea-365-dzbanek-z-pokrywka-szklo-bezbarwne-korek-50279721/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 502.797.21. Szkło można myć w zmywarce, pokrywkę ręcznie.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 28,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA MÅTTLIG dzbanek do spieniania mleka, stal nierdzewna, 0,5 l",
-              "parametry": "Na mleko do kawy",
-              "ilosc": 2,
-              "cena_szt_netto": 24.38,
-              "vat": 0.23,
-              "cena_szt_brutto": 29.99,
-              "wartosc_brutto": 59.98,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/mattlig-dzbanek-do-spieniania-mleka-stal-nierdz-50149843/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 501.498.43. Można myć w zmywarce.",
-              "wg_pisma": {
-                "status": "spoza_listy"
-              }
-            },
-            {
-              "lp": 29,
+              "lp": 21,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA ARV BRÖLLOP patera z pokrywą, szkło bezbarwne, 29 cm",
               "parametry": "Dodatkowe 4 patery do zastawy kawowej",
               "ilosc": 4,
-              "cena_szt_netto": 48.77,
+              "cena_szt_netto": 43.89,
               "vat": 0.23,
-              "cena_szt_brutto": 59.99,
-              "wartosc_brutto": 239.96,
+              "cena_szt_brutto": 53.99,
+              "wartosc_brutto": 215.96,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -1162,18 +1031,21 @@ export const zakupyListopad = {
                 "poz": "23",
                 "nazwa": "Patera na ciasto",
                 "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              }
+              },
+              "na_ile_osob": "4 szt. dodatkowo (oprócz 4 dla pracowni)",
+              "cena_katalogowa_brutto": 59.99,
+              "rabat": 0.1
             },
             {
-              "lp": 30,
+              "lp": 22,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA DRAGON łopatka do ciasta, stal nierdzewna, 25 cm",
               "parametry": "Dodatkowe 4 łopatki do zastawy kawowej",
               "ilosc": 4,
-              "cena_szt_netto": 16.25,
+              "cena_szt_netto": 14.63,
               "vat": 0.23,
-              "cena_szt_brutto": 19.99,
-              "wartosc_brutto": 79.96,
+              "cena_szt_brutto": 17.99,
+              "wartosc_brutto": 71.96,
               "sklep": "IKEA Wrocław (IKEA dla Firm)",
               "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
               "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
@@ -1186,12 +1058,15 @@ export const zakupyListopad = {
                 "poz": "24",
                 "nazwa": "Łopatka do ciasta",
                 "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              }
+              },
+              "na_ile_osob": "4 szt. dodatkowo (oprócz 4 dla pracowni)",
+              "cena_katalogowa_brutto": 19.99,
+              "rabat": 0.1
             }
           ],
           "kwota_pisma": 47194.49,
           "kwota_pisma_opis": "Kwota z pisma z 17.11.2026 na wyposażenie pracowni gastronomiczno-spożywczej",
-          "kwota_pisma_uwagi": "Zastawa do pracowni na 120 osób (z zapasem) i osobna zastawa kawowa na 24 osoby (filiżanki, kubki, espresso, talerzyki i widelczyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma, czajniczki LYSRÄKA, termosy, dzbanki, dzbanki na mleko), wszystko z IKEA; roboty i zmywarki z Media Expert; szafy nierdzewne; ceny z 30.11.2026.",
+          "kwota_pisma_uwagi": "Tylko rzeczy z listy zgłoszonej do miasta: zastawa do pracowni na 120 osób (z zapasem), zastawa kawowa na 24 osoby (filiżanki, talerzyki i widelczyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma), roboty i zmywarki z Media Expert, szafy nierdzewne. Ceny IKEA z rabatem 10% (ceny katalogowe z 30.11.2026). Rzeczy spoza listy (półmiski, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki) przeniesione do pokoju nauczycielskiego jako dodatkowe wyposażenie.",
           "pismo_pominiete": [
             {
               "poz": "5",

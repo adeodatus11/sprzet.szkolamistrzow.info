@@ -1870,6 +1870,18 @@ body:not([data-view="room16"]) .room16-view {
   white-space: nowrap;
 }
 
+.r16-catalog {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.r16-discount {
+  display: block;
+  color: var(--ready, var(--accent));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 .r16-shop {
   min-width: 110px;
   color: var(--muted);
