@@ -38,7 +38,7 @@ const C = [
   { k: "zarowki", z: "work", name: "IKEA SOLHETTA żarówka LED E27, 806 lm, kula opalowa biel, z możliwością przyciemniania (opakowanie 2 szt.)", dims: "5 W, 806 lm, żywotność 25 000 h; po jednej do każdej lampy TERTIAL", sku: "605.839.24", price: 16.99, qty: 1, shop: IKEA, url: ip("solhetta-zarowka-led-e27-806-lumenow-mozna-przyciemniac-kula-opalowa-biel-60583924"), avail: "28.11: w sprzedaży, na stanie", status: ["ok", "Do lamp TERTIAL"], noDraw: true },
   { k: "podstawka", z: "work", name: "IKEA STENERIK podstawka pod laptopa", dims: "26 × 24 cm, wys. 4–14 cm; pod laptopem miejsce na klawiaturę, mysz i notatki", sku: "305.640.12", price: 79.99, qty: 2, shop: IKEA, url: ip("stenerik-podstawka-pod-laptopa-30564012"), avail: "28.11: w sprzedaży, na stanie", status: ["ok", "Pod laptopy KPO na biurkach"] },
   { k: "krz_biuro", z: "work", name: "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary", dims: "49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, rama stalowa biała, zdejmowane pokrycie do prania, sztaplowane, EN 16139 (poziom 1), 110 kg", sku: "305.927.60", price: 149, qty: 2, shop: IKEA, url: ip("vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760"), status: ["ok", "Przy biurkach"] },
-  { k: "stol_pracy", z: "work", name: "IKEA MITTZON stół konferencyjny, okleina dębowa / czarny, 140 × 68 cm, jednolity blat", dims: "140 × 68 × 75 cm, bez modułu; 2 szt. w stole głównym, 2 szt. jako stolik przy aneksie (blok 140 × 136 cm, 4 miejsca)", sku: "s39513952", price: 649, qty: 4, shop: IKEA, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s39513952"), status: ["ok", "W sprzedaży, na stanie"], alt: [{ name: "MITTZON 140 × 108 okleina dębowa / czarny (2 blaty z modułem na środku)", price: 1098, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s99533400") }] },
+  { k: "stol_pracy", z: "work", name: "IKEA MITTZON stół konferencyjny, okleina dębowa / czarny, 140 × 68 cm, jednolity blat", dims: "140 × 68 × 75 cm, bez modułu; 4 szt. zestawione w wyspę 280 × 136 cm wzdłuż dłuższej ściany, na środku sali przy aneksie, 8 miejsc", sku: "s39513952", price: 649, qty: 4, shop: IKEA, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s39513952"), status: ["ok", "W sprzedaży, na stanie"], alt: [{ name: "MITTZON 140 × 108 okleina dębowa / czarny (2 blaty z modułem na środku)", price: 1098, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s99533400") }] },
   { k: "krz_pracy", z: "work", name: "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary", dims: "49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, rama stalowa biała, zdejmowane pokrycie do prania, sztaplowane, EN 16139 (poziom 1), 110 kg", sku: "305.927.60", price: 149, qty: 8, shop: IKEA, url: ip("vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760"), status: ["ok", "Przy stole roboczym"] },
   { k: "druk_duza", z: "tech", name: "Konica Minolta bizhub C450i z kasetą PC-x16 (korpus)", dims: "61,5 × 68,8 × 120,7 cm; z otwartym podajnikiem dokumentów 156 cm; taca boczna wysuwa się o 32 cm w prawo", qty: 1, status: ["mute", "Sprzęt IT, nie w tym zakupie"], outside: true },
   { k: "finiszer", z: "tech", name: "Finiszer broszurujący FS-539SD (z modułem RU-513 w korpusie)", dims: "54,3 × 68,1 × 102,3 cm, z wysuniętymi tacami 65,8 cm szer., 53 kg", qty: 1, status: ["mute", "Sprzęt IT, nie w tym zakupie"], outside: true },
@@ -64,9 +64,9 @@ const C = [
   { k: "cokol", z: "kitchen", name: "IKEA HAVSTORP cokół, beżowy", dims: "220 × 8 cm, 2 szt. na 240 cm", sku: "404.752.56", price: 95, qty: 2, shop: IKEA, url: ip("havstorp-cokol-bezowy-40475256"), status: ["ok", "W sprzedaży, na stanie"], noDraw: true },
   { k: "panel_m", z: "kitchen", name: "IKEA HAVSTORP panel maskujący, beżowy (bok szafki z szufladami)", dims: "39 × 86 cm", sku: "504.752.51", price: 110, qty: 1, shop: IKEA, url: ip("havstorp-panel-maskujacy-bezowy-50475251"), status: ["ok", "W sprzedaży, na stanie"], noDraw: true },
   { k: "lodowka", z: "kitchen", name: "Lodówka wolnostojąca, szer. 60 cm", dims: "60 × 65 × ok. 220 cm, szara, zawiasy po stronie aneksu", qty: 1, status: ["mute", "Nie kupujemy w tym zakupie"], outside: true },
-  { k: "stol_jad", z: "dining", name: "IKEA MITTZON stół konferencyjny, okleina dębowa / czarny, 140 × 68 cm, jednolity blat", dims: "140 × 68 × 75 cm, ten sam model co stół roboczy; 4 szt. w stole głównym: 6 stołów w rzędzie, blok 136 × 420 cm w poprzek do ściany z oknami, szczyt ok. 8 cm od grzejników, 12 miejsc (bez krzeseł na szczytach)", sku: "s39513952", price: 649, qty: 4, shop: IKEA, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s39513952"), status: ["ok", "W sprzedaży, na stanie"] },
+  { k: "stol_jad", z: "dining", name: "IKEA MITTZON stół konferencyjny, okleina dębowa / czarny, 140 × 68 cm, jednolity blat", dims: "140 × 68 × 75 cm, ten sam model co stół roboczy; 4 szt. w bloku 136 × 280 cm w poprzek do ściany z oknami, szczyt ok. 8 cm od grzejników, 8 miejsc (bez krzeseł na szczytach)", sku: "s39513952", price: 649, qty: 4, shop: IKEA, url: ip("mittzon-stol-konferencyjny-okl-deb-czarny-s39513952"), status: ["ok", "W sprzedaży, na stanie"] },
   { k: "krz_jad", z: "dining", name: "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary", dims: "49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, rama stalowa biała, zdejmowane pokrycie do prania, sztaplowane, EN 16139 (poziom 1), 110 kg; 8 przy stole jadalni", sku: "305.927.60", price: 149, qty: 8, shop: IKEA, url: ip("vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760"), status: ["ok", "W jadalni, w sprzedaży, na stanie"] },
-  { k: "krz_zapas", z: "dining", name: "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe, pod oknem)", dims: "4 szt.: 2 stosy po 2 krzesła pod oknem między jadalnią a sofami, na gości lub do dostawienia", sku: "305.927.60", price: 149, qty: 4, shop: IKEA, url: ip("vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760"), status: ["ok", "W sprzedaży, na stanie"] },
+  { k: "krz_zapas", z: "dining", name: "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe)", dims: "4 szt. zapasowych, na gości lub do dostawienia; na planie nie są pokazane", sku: "305.927.60", price: 149, qty: 4, shop: IKEA, url: ip("vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760"), status: ["ok", "W sprzedaży, na stanie"] },
   { k: "sofa3", z: "lounge", name: "IKEA EKTORP sofa 3-osobowa, Hakebo ciemnoszary", dims: "218 × 88 × 88 cm, pokrycie zdejmowane, pranie w pralce; 2 szt. w układzie L w narożniku: pod oknem i pod polem na obraz z rzutnika", sku: "s39508998", price: 1999, qty: 2, shop: IKEA, url: ip("ektorp-sofa-3-osobowa-hakebo-ciemnoszary-s39508998"), status: ["ok", "W sprzedaży, na stanie"] },
   { k: "stolik", z: "lounge", name: "IKEA LACK stolik, imitacja dębu bejcowanego na biało, 55 × 55 cm", dims: "55 × 55 × 45 cm, maks. 10 kg; jeden w narożniku przy ścianach, w kwadracie między końcami sof; drugi na razie nie ustawiony (w zapasie)", sku: "703.190.28", price: 39.99, qty: 2, shop: IKEA, url: ip("lack-stolik-imitacja-debu-bejcowanego-na-bialo-70319028"), avail: "30.11: w sprzedaży, na stanie", status: ["ok", "W sprzedaży, na stanie"] },
   { k: "cmd_monitor", z: "cmd", sw: "tech", name: "Monitor dotykowy iiyama ProLite T2755MSC-B1, 27″ Full HD", dims: "36 × 61 cm, w pionie na stałym płaskim uchwycie ściennym (VESA 100 × 100, ok. 6 cm od ściany razem z obudową), 1920 × 1080, dotyk pojemnościowy 10-punktowy, 5,8 kg, VESA 100 × 100", price: 1819.94, qty: 1, shop: "Morele.net", url: "https://www.morele.net/monitor-iiyama-prolite-t2755msc-b1-13179166/", avail: "na stanie, sprzedaje Morele.net", status: ["ok", "Na stanie"], alt: [{ name: "iiyama ProLite T2755QSC-B1, 27″ QHD dotykowy", price: 2274.95, url: "https://www.morele.net/monitor-iiyama-prolite-t2755qsc-b1-13239211/" }] },
@@ -92,9 +92,9 @@ const C = [
 /* rzeczywiste kolory produktów (2D i 3D) */
 const OAK = "#c9a273", ASH = "#d8c19b", PINE = "#dcbf8e", WHITE_FRAME = "#f1f0eb", HAV = "#cfbc98";
 const PAL = {
+  krz_zapas: { col: "#b8afa2" },
   projektor: { col: "#f2f2f0" }, telefon: { col: "#2a2d2f" }, ap: { col: "#f4f4f2" },
   ogloszenia: { col: "#b88a55" }, ogl_rog: { col: "#b88a55" }, zielen_szafy: { col: "#6f9a5b" },
-  krz_zapas: { col: "#b8afa2" },
   szafa: { col: "#f1f0eb", front: "#c79e6c" }, scianka: { col: "#cdc3b0" },
   biurko: { col: PINE, frame: WHITE_FRAME }, lampa: { col: "#f4f4f2" }, podstawka: { col: "#f2f1ec" }, stol_pracy: { col: OAK, frame: "#2a2a2a" }, stol_jad: { col: OAK, frame: "#2a2a2a" },
   stol_wysoki: { col: ASH, frame: WHITE_FRAME }, krz_biuro: { col: "#b8afa2" }, krz_pracy: { col: "#b8afa2" }, krz_jad: { col: "#b8afa2" },
@@ -118,7 +118,7 @@ add("scianka", { x: 590, y: 2, w: 5, d: 85, h: 205, kind: "panel" });
 [285, 385].forEach((y) => add("podstawka", { x: 16, y: y + 32, w: 24, d: 26, h: 10, z: 75, kind: "box", ontop: true }));
 [285, 385].forEach((y) => add("lampa", { x: 3, y: y + 72, w: 14, d: 14, h: 45, z: 75, kind: "dev", ontop: true }));
 [[16, 315], [16, 415]].forEach(([x, y]) => add("laptop", { x, y, w: 24, d: 32, h: 2, z: 85, kind: "box", ontop: true }));
-add("laptop", { x: 290, y: 240, w: 24, d: 32, h: 2, z: 75, kind: "box", ontop: true });
+add("laptop", { x: 540, y: 290, w: 32, d: 24, h: 2, z: 75, kind: "box", ontop: true });
 [330, 430].forEach((y) => add("krz_biuro", { cx: 92, cy: y, w: 50, d: 55, face: "W", kind: "chair", h: 84 }));
 add("finiszer", { x: 315, y: 4, w: 54.3, d: 68.1, h: 102.3, kind: "box", label: "FS-539SD" });
 add("druk_duza", { x: 369.3, y: 4, w: 61.5, d: 68.8, h: 120.7, kind: "box", label: "C450i" });
@@ -136,14 +136,12 @@ add("an_zlew", { x: 840, y: 0, w: 60, d: 60, h: 86, kind: "box", label: "Zlew" }
 add("blat", { x: 660, y: 0, w: 240, d: 63, h: 4, z: 86, kind: "box", hidePlan: true });
 add("panel_sc", { x: 660, y: 0, w: 240, d: 0.6, h: 55, z: 90, kind: "box", hidePlan: true });
 [660, 720, 780, 840].forEach((x) => add("an_wiszaca", { x, y: 0, w: 60, d: 37, h: 100, z: 145, kind: "box", above: true }));
-// Stół główny: 6 stołów MITTZON w jednym rzędzie (blok 136 × 420 cm) w poprzek do ściany z oknami, szczyt ok. 8 cm od grzejników; 12 miejsc.
-[160, 300, 440].forEach((y, r) => [249, 317].forEach((x, c) => add(r === 0 ? "stol_pracy" : "stol_jad", { x, y, w: 68, d: 140, h: 75, kind: "table", label: r === 1 && c === 0 ? "Stół główny · 12" : undefined })));
-[205, 275, 345, 415, 485, 555].forEach((y, r) => { const k = r < 2 ? "krz_pracy" : "krz_jad"; add(k, { cx: 222, cy: y, w: 50, d: 55, face: "E", kind: "chair", h: 84 }); add(k, { cx: 412, cy: y, w: 50, d: 55, face: "W", kind: "chair", h: 84 }); });
-// Stolik przy aneksie: 2 stoły MITTZON zestawione w blok 140 × 136 cm, 4 miejsca (kawa, szybka narada, praca na laptopie).
-add("stol_pracy", { x: 600, y: 210, w: 140, d: 68, h: 75, kind: "table", label: "Stolik · 4" });
-add("stol_pracy", { x: 600, y: 278, w: 140, d: 68, h: 75, kind: "table" });
-[635, 705].forEach((x) => { add("krz_pracy", { cx: x, cy: 183, w: 55, d: 50, face: "S", kind: "chair", h: 84 }); add("krz_pracy", { cx: x, cy: 373, w: 55, d: 50, face: "N", kind: "chair", h: 84 }); });
-[455, 510].forEach((x) => add("krz_zapas", { x, y: 535, w: 55, d: 50, h: 93, n: 2, face: "N", kind: "stack", label: "2" }));
+// Stół przy oknie: 4 stoły MITTZON (blok 136 × 280 cm) w poprzek do ściany z oknami, szczyt ok. 8 cm od grzejników; 8 miejsc.
+[300, 440].forEach((y, r) => [229, 297].forEach((x, c) => add("stol_jad", { x, y, w: 68, d: 140, h: 75, kind: "table", label: r === 0 && c === 0 ? "Stół przy oknie · 8" : undefined })));
+[335, 405, 475, 545].forEach((y) => { add("krz_jad", { cx: 202, cy: y, w: 50, d: 55, face: "E", kind: "chair", h: 84 }); add("krz_jad", { cx: 392, cy: y, w: 50, d: 55, face: "W", kind: "chair", h: 84 }); });
+// Wyspa przy aneksie: 4 stoły MITTZON (blok 280 × 136 cm) wzdłuż dłuższej ściany, na środku sali; 8 miejsc.
+[205, 273].forEach((y, r) => [485, 625].forEach((x, c) => add("stol_pracy", { x, y, w: 140, d: 68, h: 75, kind: "table", label: r === 0 && c === 0 ? "Wyspa · 8" : undefined })));
+[520, 590, 660, 730].forEach((x) => { add("krz_pracy", { cx: x, cy: 178, w: 55, d: 50, face: "S", kind: "chair", h: 84 }); add("krz_pracy", { cx: x, cy: 368, w: 55, d: 50, face: "N", kind: "chair", h: 84 }); });
 // Wypoczynek: dwie sofy EKTORP w układzie L; sofy nie stykają się, w narożniku przy ścianach zostaje kwadrat 88 × 88 cm na stolik LACK.
 add("sofa3", { x: 594, y: 497, w: 218, d: 88, h: 88, face: "N", kind: "sofa", label: "Sofa 3", seats: 3 });
 add("sofa3", { x: 812, y: 279, w: 88, d: 218, h: 88, face: "W", kind: "sofa", label: "Sofa 3", seats: 3 });
@@ -210,16 +208,16 @@ const ROUTES = [
 
 /* kontrola przejść: odcinek pomiaru na rzucie + wymagane minimum */
 const CHECKS = [
-  { a: [117, 400], b: [197, 400], need: 90, name: "Krzesła przy biurkach ↔ krzesła stołu głównego", why: "Przejście od wejścia wzdłuż biurek do okna i Xeroxa", soft: 75 },
-  { a: [400, 73], b: [400, 178], need: 120, name: "Strefa obsługi przed bizhubem C450i (wysuwanie kaset ok. 62 cm + osoba)", why: "Obsługa, otwieranie modułów, kolejka przy wydruku", soft: 100 },
-  { a: [300, 72], b: [300, 160], need: 90, name: "Finiszer i ekran dotykowy ↔ szczyt stołu głównego", why: "Odbiór wydruków, obsługa ekranu na stojąco", soft: 70 },
-  { a: [437, 280], b: [600, 280], need: 90, name: "Krzesła stołu głównego ↔ stolik przy aneksie", why: "Przejście środkiem sali od drzwi do okien i sof" },
-  { a: [670, 65], b: [670, 155], need: 100, name: "Front aneksu ↔ krzesła stolika", why: "Praca przy zlewie, otwarte szafki, przejście", soft: 80 },
-  { a: [740, 300], b: [812, 300], need: 60, name: "Stolik przy aneksie ↔ front sofy przy ścianie z obrazem", why: "Miejsce na nogi siedzących na sofie" },
-  { a: [670, 401], b: [670, 497], need: 75, name: "Krzesła stolika ↔ front sofy pod oknem", why: "Miejsce na nogi i przejście do sof" },
+  { a: [117, 400], b: [177, 400], need: 75, name: "Krzesła przy biurkach ↔ krzesła stołu przy oknie", why: "Przejście jednej osoby od wejścia wzdłuż biurek do Xeroxa", soft: 60 },
+  { a: [400, 73], b: [400, 308], need: 120, name: "Strefa obsługi przed bizhubem C450i (wysuwanie kaset ok. 62 cm + osoba)", why: "Obsługa, otwieranie modułów, kolejka przy wydruku", soft: 100 },
+  { a: [417, 370], b: [495, 370], need: 75, name: "Krzesła stołu przy oknie ↔ krzesła wyspy", why: "Przejście od drzwi do okien i sof", soft: 60 },
+  { a: [520, 70], b: [520, 150], need: 90, name: "Stół do kompletowania ↔ krzesła wyspy", why: "Praca przy stole do kompletowania, przejście wzdłuż strefy druku", soft: 70 },
+  { a: [690, 65], b: [690, 150], need: 100, name: "Front aneksu ↔ krzesła wyspy", why: "Praca przy zlewie, otwarte szafki, przejście", soft: 80 },
+  { a: [765, 300], b: [812, 300], need: 45, name: "Szczyt wyspy ↔ front sofy przy ścianie z obrazem", why: "Miejsce na nogi siedzących na sofie" },
+  { a: [690, 396], b: [690, 497], need: 75, name: "Krzesła wyspy ↔ front sofy pod oknem", why: "Miejsce na nogi i przejście do sof" },
   { a: [24, 475], b: [24, 527], need: 30, name: "Biurko 2 ↔ Xerox", why: "Odstęp od drukarki: dostęp z boku, przewody, wentylacja" },
-  { a: [67, 560], b: [197, 560], need: 100, name: "Front Xeroxa B7130 ↔ krzesła stołu głównego", why: "Obsługa drukarki przy biurkach, wymiana tonera" },
-  { a: [40, 215], b: [197, 215], need: 120, name: "Front szaf skrytkowych ↔ krzesło stołu głównego", why: "Otwarte drzwiczki skrytek i przejście do biurek" },
+  { a: [67, 560], b: [177, 560], need: 100, name: "Front Xeroxa B7130 ↔ krzesła stołu przy oknie", why: "Obsługa drukarki przy biurkach, wymiana tonera" },
+  { a: [40, 215], b: [485, 215], need: 120, name: "Front szaf skrytkowych ↔ wyspa", why: "Otwarte drzwiczki skrytek i przejście do biurek" },
   { a: [40, 140], b: [125, 140], need: 70, name: "Strefa przed szafami skrytkowymi", why: "Otwieranie drzwiczek skrytek", fixedOk: true },
   { a: [60, 560], b: [60, 600], hide: true },
 ];
@@ -248,7 +246,7 @@ const seats = I.filter((i) => i.kind === "chair").length + I.filter((i) => i.kin
 const known = C.filter((c) => c.price && !c.outside).reduce((s, c) => s + c.price * c.qty, 0);
 document.getElementById("facts").innerHTML = [
   ["Powierzchnia", "54 m² <small>900 × 600 cm</small>"],
-  ["Miejsca siedzące", `${seats} <small>ustawione, + ${stacked} dodatkowe krzesła pod oknem</small>`],
+  ["Miejsca siedzące", `${seats} <small>${stacked ? `ustawione, + ${stacked} dodatkowe krzesła` : "przy stołach, biurkach i na sofach"}</small>`],
   ["Skrytki", "54 <small>3 szafy × 18</small>"],
   ["Drukarki A3", "2 <small>przy wejściu i przy biurkach</small>"],
   ["Aneks", "240 cm <small>+ lodówka 60 cm</small>"],
@@ -367,10 +365,10 @@ function drawPlan() {
   chainH(dims, [0, 112, 275, 362, 526, 618, 780, 900], ROOM.d + SOUTH_T + 50);
   chainV(dims, [0, 60, 279, 497, 600], ROOM.w + 40);
   // wymiary mebli w środku
-  dimV(dims, 160, 580, 368, "420", true);
-  dimH(dims, 249, 385, 150, "136", true);
-  dimH(dims, 600, 740, 420, "140", true);
-  dimV(dims, 210, 346, 755, "136", true);
+  dimV(dims, 300, 580, 325, "280", true);
+  dimH(dims, 229, 365, 290, "136", true);
+  dimH(dims, 485, 765, 420, "280", true);
+  dimV(dims, 205, 341, 785, "136", true);
 
   // kontrola przejść
   const chk = g("layer-chk");
@@ -413,10 +411,10 @@ function drawPlan() {
 }
 function badgePos(it) {
   const map = {
-    szafa: [60, 135], przegroda: [84, 372], klucze: [92, 22], tablica_biurka: [24, 303], tablica_druk: [452, 26], rzutnik: [872, 315], zielen_sciana: [872, 157], zielen_okna: [196, 632], ogloszenia: [318, 572], ogl_rog: [840, 572], projektor: [630, 286], telefon: [560, 40], ap: [812, 585], zielen_szafy: [22, 70], cmd_monitor: [256, 26], cmd_pc: [284, 50], scianka: [575, 100], biurko: [70, 296], krz_biuro: [130, 326], lampa: [8, 352], podstawka: [52, 338], stol_pracy: [592, 200], krz_pracy: [600, 150],
+    szafa: [60, 135], przegroda: [84, 372], klucze: [92, 22], tablica_biurka: [24, 303], tablica_druk: [452, 26], rzutnik: [872, 315], zielen_sciana: [872, 157], zielen_okna: [196, 632], ogloszenia: [318, 572], ogl_rog: [840, 572], projektor: [630, 286], telefon: [560, 40], ap: [812, 585], zielen_szafy: [22, 70], cmd_monitor: [256, 26], cmd_pc: [284, 50], scianka: [575, 100], biurko: [70, 296], krz_biuro: [130, 326], lampa: [8, 352], podstawka: [52, 338], stol_pracy: [478, 196], krz_pracy: [480, 150],
     druk_duza: [400, 92], finiszer: [342, 92], druk_mala: [88, 582], stol_wysoki: [575, 88], regal_druk: [525, 60], niszczarka: [447, 70], lodowka: [630, 98], czajnik: [705, 110], mikrofala: [750, 110],
     an_szuflady: [690, 76], an_polki: [750, 76],  an_zlew: [880, 76], an_wiszaca: [780, 132], blat: [850, 132],
-    stol_jad: [240, 312], krz_jad: [205, 466], krz_zapas: [510, 524], sofa3: [800, 268], sofa2: [412, 486], stolik: [835, 535], fotel: [642, 494], laptop: [44, 365],
+    stol_jad: [220, 312], krz_jad: [185, 466], sofa3: [800, 268], sofa2: [412, 486], stolik: [835, 535], fotel: [642, 494], laptop: [44, 365],
   };
   return map[it.k] || [it.x + it.w + 10, it.y];
 }
@@ -608,8 +606,8 @@ function drawElev(key) {
   const notes = {
     N: "Przy szafach skrytkowych tablica na klucze do sal (ok. 70 × 50 cm). Drzwi otwierają się na zewnątrz, w prawo. Nad bizhubem i stołem do kompletowania tablica magnetyczna ok. 200 × 100 cm (dół 165 cm). Tuż przy drzwiach ekran dotykowy 27″ zawieszony w pionie na stałym płaskim uchwycie 1,2 cm od ściany (dół 100 cm, góra 161 cm), stabilny przy dotyku, komputer Lenovo M70s stoi na regale EKET pod stołem do kompletowania, do ekranu biegną w listwie kabel DisplayPort i przedłużacz USB (po 5 m). Obok bizhub C450i z finiszerem FS-539SD; po prawej 34 cm zapasu na tacę boczną, w tym miejscu niszczarka Fellowes 99Ci (64 cm, poniżej tacy). Stół do kompletowania TROTTEN 120 × 70 z elektryczną regulacją (ok. 95 cm), pod nim regał EKET z 4 otwartymi przegrodami na nóżkach (80 cm) na papier, tonery i laptopy. Lodówka 60 cm oddziela strefę druku od aneksu 240 cm. między blatem a szafkami wiszącymi panel LYSEKIL (matowy biały, 55 cm); szafki wiszące 4 × 60, dół 145 cm, góra 245 cm.",
     W: "Nad biurkami tablica magnetyczna ok. 200 × 100 cm z kartkami (dół 110 cm). Dwa biurka BOLLPOJKE 90 × 55 cm (sosna, biała rama), na każdym lampa TERTIAL i podstawka STENERIK pod laptop; przy każdym biurku podwójne gniazdo 230 V na ścianie (95 cm). Ekrany akustyczne MITTZON 70 × 72 cm na zaciskach: jeden między szafami skrytkowymi a biurkiem 1, drugi między biurkami. Od biurka 2 do Xeroxa 52 cm odstępu. Ścianka MITTZON na kółkach (dół ekran akustyczny, góra tablica) jest wsunięta między stół do kompletowania a lodówkę i oddziela strefę druku od aneksu. Obok biurek Xerox B7130 (77 cm, bez podstawy KSW: na podłodze albo na własnej podstawie szkoły, do ustalenia). Trzy szafy skrytkowe KAROL 90 × 40 × 185 cm, po 18 skrytek (3 × 6), razem 54.",
-    S: "Okna we wnękach: parapet na 90 cm, głębokość wnęki ok. 40 cm, na parapetach doniczki; na filarach między oknami małe tablice ogłoszeń (dół 145 cm), a nad nimi wysoko wiszące doniczki; w narożniku nad sofą tablica 80 × 60 cm. Stół główny (6 stołów) stoi w poprzek do okien, szczytem ok. 8 cm od grzejników (blat 75 cm, poniżej parapetu 90 cm). Pod oknem 2 stosy krzeseł zapasowych i sofa EKTORP (88 cm, poniżej parapetu); w narożniku stolik LACK w kwadracie między sofami.",
-    E: "Ściana z polem pod obraz z rzutnika (ok. 260 × 146 cm, od 190 do 336 cm), po obu bokach wąskie pasy roślin z długimi zwisającymi pędami. Pod obrazem sofa EKTORP (88 cm), razem z sofą pod oknem tworzy narożnik L; sofy nie stykają się, w rogu przy ścianach kwadrat 88 × 88 cm ze stolikiem LACK. Rzutnik wisi nad stolikiem przy aneksie. Ściany w ciepłym beżu, sala ok. 450 cm wysokości.",
+    S: "Okna we wnękach: parapet na 90 cm, głębokość wnęki ok. 40 cm, na parapetach doniczki; na filarach między oknami małe tablice ogłoszeń (dół 145 cm), a nad nimi wysoko wiszące doniczki; w narożniku nad sofą tablica 80 × 60 cm. Stół przy oknie (4 stoły) stoi w poprzek do okien, szczytem ok. 8 cm od grzejników (blat 75 cm, poniżej parapetu 90 cm). Pod oknem sofa EKTORP (88 cm, poniżej parapetu); w narożniku stolik LACK w kwadracie między sofami.",
+    E: "Ściana z polem pod obraz z rzutnika (ok. 260 × 146 cm, od 190 do 336 cm), po obu bokach wąskie pasy roślin z długimi zwisającymi pędami. Pod obrazem sofa EKTORP (88 cm), razem z sofą pod oknem tworzy narożnik L; sofy nie stykają się, w rogu przy ścianach kwadrat 88 × 88 cm ze stolikiem LACK. Rzutnik wisi nad wyspą. Ściany w ciepłym beżu, sala ok. 450 cm wysokości.",
   };
   document.getElementById("elev-note").innerHTML = `<span>${esc(notes[key])}</span>`;
   applyElevLayers();
@@ -1461,7 +1459,7 @@ const VIEWS = {
   window: eyeView([470, 590, 160], [420, 120, 80]),
   boards: eyeView([400, 430, 165], [30, 190, 125]),
   print: eyeView([430, 300, 150], [470, 30, 95]),
-  dining: eyeView([560, 150, 170], [300, 420, 70]),
+  dining: eyeView([560, 230, 170], [297, 440, 70]),
   top: { t: [0, 0, 0], r: 12.5, theta: 0.0001, phi: 0.001 },
 };
 let anim = null;
@@ -1587,8 +1585,8 @@ const ZONE_VIEWS = [
   { id: "cmd", title: "Centrum dowodzenia", desc: "Ekran dotykowy na stałym uchwycie przy drzwiach; komputer stoi w strefie druku.", eye: [300, 135, 145], tgt: [282, 0, 128], keys: ["cmd_monitor", "cmd_mount", "cmd_pc", "kabel_dp", "kabel_usb", "kabel_hdmi"] },
   { id: "druk", title: "Strefa druku", desc: "Bizhub z finiszerem, niszczarka, stół do kompletowania z regałem EKET i ścianka z tablicą.", eye: [450, 285, 165], tgt: [470, 25, 85], keys: ["druk_duza", "finiszer", "niszczarka", "stol_wysoki", "regal_druk", "nogi_eket", "cmd_pc", "scianka", "tablica_druk", "telefon", "akcesoria", "hdmi_gniazdo", "hdmi_puszka", "hdmi_laptop", "hdmi_rzutnik"] },
   { id: "aneks", title: "Aneks kuchenny", desc: "Szafki METOD z frontami Havstorp, blat, zlew z baterią, panel LYSEKIL i lodówka.", eye: [690, 345, 180], tgt: [765, 10, 110], keys: ["an_szuflady", "an_polki", "an_zlew", "zlew", "bateria", "blat", "panel_sc", "an_wiszaca", "cokol", "panel_m", "nogi", "lodowka"] },
-  { id: "stol", title: "Stolik przy aneksie", desc: "Dwa stoły MITTZON zestawione w stolik na 4 osoby między aneksem a sofami; nad nim rzutnik.", eye: [470, 430, 200], tgt: [670, 260, 60], keys: ["stol_pracy", "krz_pracy", "projektor", "hdmi_rzutnik"] },
-  { id: "jadalnia", title: "Stół główny", desc: "Sześć stołów MITTZON w jednym rzędzie w poprzek do ściany z oknami, przystawionych do niej; 12 miejsc, 2 stosy krzeseł zapasowych pod oknem.", eye: [560, 150, 230], tgt: [317, 400, 60], keys: ["stol_jad", "krz_jad", "krz_zapas", "zielen_okna"] },
+  { id: "stol", title: "Wyspa przy aneksie", desc: "Cztery stoły MITTZON zestawione w wyspę na 8 osób wzdłuż dłuższej ściany, na środku sali; nad nią rzutnik.", eye: [430, 470, 210], tgt: [625, 270, 60], keys: ["stol_pracy", "krz_pracy", "projektor", "hdmi_rzutnik"] },
+  { id: "jadalnia", title: "Stół przy oknie", desc: "Cztery stoły MITTZON w poprzek do ściany z oknami, przystawione do niej; 8 miejsc.", eye: [560, 230, 220], tgt: [297, 440, 60], keys: ["stol_jad", "krz_jad", "zielen_okna"] },
   { id: "wypoczynek", title: "Wypoczynek", desc: "Dwie sofy EKTORP w układzie L: pod oknem i pod polem na obraz z rzutnika; w narożniku między nimi stolik LACK.", eye: [500, 300, 190], tgt: [830, 480, 60], keys: ["sofa3", "stolik", "rzutnik", "zielen_sciana", "ogl_rog", "ogloszenia"] },
 ];
 const ZW = 960, ZH = 600;

@@ -149,7 +149,7 @@ export const pokoj16 = {
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "4 przy stole głównym, 4 przy stoliku przy aneksie. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "Przy wyspie przy aneksie. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
@@ -446,19 +446,19 @@ export const pokoj16 = {
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "Przy stole głównym. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "Przy stole przy oknie. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "krz_zapas",
       "grupa": "Jadalnia",
       "rodzaj": "Krzesło (zapasowe)",
-      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe, pod oknem)",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe)",
       "ilosc": 4,
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "Na gości, w 2 stosach pod oknem. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "Zapasowe, na gości lub do dostawienia; na planie nie są pokazane. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
