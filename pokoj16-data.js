@@ -380,18 +380,18 @@ export const pokoj16 = {
     {
       "id": "bateria",
       "grupa": "Aneks kuchenny (lodówka i zmywarka poza zakupem)",
-      "rodzaj": "Bateria kuchenna z wyciąganą wylewką",
-      "nazwa": "IKEA SALLSJÖN bateria z wyciąganą wylewką, stalowy",
+      "rodzaj": "Bateria kuchenna z wysuwaną wylewką i natryskiem",
+      "nazwa": "IKEA SALLSJÖN bateria z wysuwaną wylewką, natrysk, stalowy",
       "ilosc": 1,
-      "cena_szt": 399,
+      "cena_szt": 699,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/sallsjoen-bateria-z-wyciagana-wylewka-stalowy-90608937/",
-      "uwagi": "Końcówkę wyciąga się na ok. 30 cm; wysokość 370 mm, mieści się pod szafkami wiszącymi; cena promocyjna z 28.11.2026 (regularna 449 zł)",
+      "link": "https://www.ikea.com/pl/pl/p/sallsjoen-bateria-z-wysuwana-wylewka-natrysk-stalowy-50604559/",
+      "uwagi": "Nr art. 506.045.59; wysokość 480 mm (między blatem a szafkami wiszącymi jest 55 cm), wylewka wyciągana w dół, strumień prysznicowy i perlator, obrót 120° i 360°, otwór 34–37 mm, 10 lat gwarancji; w sprzedaży, na stanie (30.11.2026)",
       "zamienniki": [
         {
-          "nazwa": "IKEA SALLSJÖN z wysuwaną wylewką i natryskiem, stalowy (480 mm)",
-          "cena": 699,
-          "link": "https://www.ikea.com/pl/pl/p/sallsjoen-bateria-z-wysuwana-wylewka-natrysk-stalowy-50604559/"
+          "nazwa": "SALLSJÖN bateria z wyciąganą wylewką, stalowy (370 mm, 906.089.37), bez natrysku",
+          "cena": 399,
+          "link": "https://www.ikea.com/pl/pl/p/sallsjoen-bateria-z-wyciagana-wylewka-stalowy-90608937/"
         },
         {
           "nazwa": "Blanco WEGA-S II z wyciąganą wylewką, chrom (Morele.net)",
@@ -399,7 +399,7 @@ export const pokoj16 = {
           "link": "https://www.morele.net/bateria-kuchenna-blanco-bateria-wega-s-ii-chromowana-z-wyciagana-wylewka-13479101/"
         }
       ],
-      "zdjecie": "assets/pokoj16/bateria.jpg"
+      "zdjecie": "assets/pokoj16/bateria_natrysk.jpg"
     },
     {
       "id": "blat",
@@ -853,6 +853,11 @@ export const pokoj16 = {
       "opis": "Krzesła: 22 × IKEA VIHALS (149 zł) zamiast LÄKTARE (299 zł)",
       "bez_rabatu": -3300.0,
       "z_rabatem": -2970.0
+    },
+    {
+      "opis": "Bateria: SALLSJÖN z natryskiem (699 zł) zamiast z wyciąganą wylewką (399 zł)",
+      "bez_rabatu": 300.0,
+      "z_rabatem": 270.0
     },
     {
       "opis": "Aneks: 4 kosze HÅLLBAR 22 l z wysuwanymi ramami (2 pod zlewem, 2 w szafce obok)",
