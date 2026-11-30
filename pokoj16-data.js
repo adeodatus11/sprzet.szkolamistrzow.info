@@ -112,14 +112,14 @@ export const pokoj16 = {
     {
       "id": "krz_biuro",
       "grupa": "Stanowiska komputerowe i stół roboczy",
-      "rodzaj": "Krzesło konferencyjne",
-      "nazwa": "IKEA LÄKTARE krzesło konferencyjne, średnioszary / biały",
+      "rodzaj": "Krzesło",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary",
       "ilosc": 2,
-      "cena_szt": 299,
+      "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/laektare-krzeslo-konferencyjne-srednioszary-bialy-s49503250/",
-      "uwagi": "Przy biurkach",
-      "zdjecie": "assets/pokoj16/krz_biuro.jpg"
+      "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
+      "uwagi": "Przy biurkach. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "stol_pracy",
@@ -143,14 +143,14 @@ export const pokoj16 = {
     {
       "id": "krz_pracy",
       "grupa": "Stanowiska komputerowe i stół roboczy",
-      "rodzaj": "Krzesło konferencyjne",
-      "nazwa": "IKEA LÄKTARE krzesło konferencyjne, średnioszary / biały",
+      "rodzaj": "Krzesło",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary",
       "ilosc": 8,
-      "cena_szt": 299,
+      "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/laektare-krzeslo-konferencyjne-srednioszary-bialy-s49503250/",
-      "uwagi": "Przy stole roboczym",
-      "zdjecie": "assets/pokoj16/krz_biuro.jpg"
+      "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
+      "uwagi": "Przy stole roboczym. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "stol_wysoki",
@@ -440,26 +440,26 @@ export const pokoj16 = {
     {
       "id": "krz_jad",
       "grupa": "Jadalnia",
-      "rodzaj": "Krzesło konferencyjne",
-      "nazwa": "IKEA LÄKTARE krzesło konferencyjne, średnioszary / biały",
+      "rodzaj": "Krzesło",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary",
       "ilosc": 8,
-      "cena_szt": 299,
+      "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/laektare-krzeslo-konferencyjne-srednioszary-bialy-s49503250/",
-      "uwagi": "W jadalni, w sprzedaży, na stanie",
-      "zdjecie": "assets/pokoj16/krz_biuro.jpg"
+      "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
+      "uwagi": "W jadalni. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "krz_zapas",
       "grupa": "Jadalnia",
-      "rodzaj": "Krzesło konferencyjne (zapasowe)",
-      "nazwa": "IKEA LÄKTARE krzesło konferencyjne, średnioszary / biały (dodatkowe, w narożniku)",
+      "rodzaj": "Krzesło (zapasowe)",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe, w narożniku)",
       "ilosc": 4,
-      "cena_szt": 299,
+      "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
-      "link": "https://www.ikea.com/pl/pl/p/laektare-krzeslo-konferencyjne-srednioszary-bialy-s49503250/",
-      "uwagi": "W sprzedaży, na stanie",
-      "zdjecie": "assets/pokoj16/krz_biuro.jpg"
+      "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
+      "uwagi": "Na gości, w stosie w narożniku. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "sofa3",
@@ -643,11 +643,11 @@ export const pokoj16 = {
       "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
       "rodzaj": "Półmisek",
       "nazwa": "IKEA 365+ półmisek, biały, 36 × 20 cm",
-      "ilosc": 2,
+      "ilosc": 8,
       "cena_szt": 29.99,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-00607367/",
-      "uwagi": "2 szt. do podawania przekąsek i ciast. Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "uwagi": "8 szt. do podawania przekąsek i ciast. Nr art. 006.073.67. Seria VARDAGEN nie ma półmisków. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
       "zdjecie": "assets/pokoj16/polmisek_36.jpg"
     },
     {
@@ -655,11 +655,11 @@ export const pokoj16 = {
       "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
       "rodzaj": "Półmisek",
       "nazwa": "IKEA 365+ półmisek, biały, 27 × 15 cm",
-      "ilosc": 2,
+      "ilosc": 8,
       "cena_szt": 19.99,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/ikea-365-polmisek-bialy-70607364/",
-      "uwagi": "2 szt. do podawania przekąsek i ciast. Nr art. 706.073.64. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "uwagi": "8 szt. do podawania przekąsek i ciast. Nr art. 706.073.64. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
       "zdjecie": "assets/pokoj16/polmisek_27.jpg"
     },
     {
@@ -727,16 +727,96 @@ export const pokoj16 = {
       "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
       "rodzaj": "Dzbanek na mleko",
       "nazwa": "IKEA MÅTTLIG dzbanek do spieniania mleka, stal nierdzewna, 0,5 l",
-      "ilosc": 2,
+      "ilosc": 4,
       "cena_szt": 29.99,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/mattlig-dzbanek-do-spieniania-mleka-stal-nierdz-50149843/",
-      "uwagi": "2 szt. × 0,5 l: mleko do kawy. Nr art. 501.498.43. Można myć w zmywarce. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
+      "uwagi": "4 szt. × 0,5 l: mleko do kawy. Nr art. 501.498.43. Można myć w zmywarce. Przeniesione z listy pracowni gastronomicznej (rzecz spoza listy zgłoszonej do miasta).",
       "zdjecie": "assets/pokoj16/dzbanek_mleko.jpg"
+    },
+    {
+      "id": "kubek_szklo",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Kubek szklany",
+      "nazwa": "IKEA 365+ kubek, szkło bezbarwne, 36 cl",
+      "ilosc": 24,
+      "cena_szt": 7.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-kubek-szklo-bezbarwne-90279724/",
+      "uwagi": "24 szt.: na 24 osoby (kawa, herbata). Nr art. 902.797.24; szkło hartowane.",
+      "zdjecie": "assets/pokoj16/kubek_szklo.jpg"
+    },
+    {
+      "id": "podkladka_kubek",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Podkładka pod kubek",
+      "nazwa": "IKEA 365+ podkładka pod kubek, korek, 10 cm – opak. 2 szt.",
+      "ilosc": 12,
+      "cena_szt": 4.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/ikea-365-podkladka-pod-kubek-korek-30282946/",
+      "uwagi": "12 opak. × 2 szt. = 24 podkładki. Nr art. 302.829.46.",
+      "zdjecie": "assets/pokoj16/podkladka_kubek.jpg"
+    },
+    {
+      "id": "serwetnik",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Serwetnik",
+      "nazwa": "IKEA LIKSIDIG serwetnik, biały, 16 × 16 cm",
+      "ilosc": 8,
+      "cena_szt": 17.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/liksidig-serwetnik-bialy-80209901/",
+      "uwagi": "8 szt. Nr art. 802.099.01.",
+      "zdjecie": "assets/pokoj16/serwetnik.jpg"
+    },
+    {
+      "id": "taca_50",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Taca",
+      "nazwa": "IKEA FRUKTSKÅL taca, bambus, 50 × 30 cm",
+      "ilosc": 2,
+      "cena_szt": 69.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/fruktskal-taca-bambus-40367780/",
+      "uwagi": "2 szt. Nr art. 403.677.80.",
+      "zdjecie": "assets/pokoj16/taca_50.jpg"
+    },
+    {
+      "id": "taca_35",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Taca",
+      "nazwa": "IKEA FRUKTSKÅL taca, bambus, 35 × 23 cm",
+      "ilosc": 2,
+      "cena_szt": 49.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/fruktskal-taca-bambus-50376722/",
+      "uwagi": "2 szt. Nr art. 503.767.22.",
+      "zdjecie": "assets/pokoj16/taca_35.jpg"
+    },
+    {
+      "id": "podstawka_heat",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Podstawka pod gorące naczynia",
+      "nazwa": "IKEA HEAT podstawka, korek, 19 cm – opak. 3 szt.",
+      "ilosc": 2,
+      "cena_szt": 9.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/heat-podstawka-korek-87077700/",
+      "uwagi": "2 opak. × 3 szt. = 6 podstawek. Nr art. 870.777.00.",
+      "zdjecie": "assets/pokoj16/podstawka_heat.jpg"
     }
   ],
   "rabat_ikea": 0.1,
   "rabat_ikea_opis": "Rabat 10% na wszystkie zakupy z IKEA; ceny katalogowe z ikea.com/pl.",
   "ikea_kwota_bazowa": 26274.93,
-  "ikea_kwota_bazowa_opis": "Kwota bazowa IKEA: zakupy w IKEA zaplanowane przed dodaniem dodatkowego wyposażenia, bez rabatu (lista z maila do IKEA)."
+  "ikea_kwota_bazowa_opis": "Kwota bazowa IKEA: zakupy w IKEA zaplanowane przed dodaniem dodatkowego wyposażenia, bez rabatu (lista z maila do IKEA).",
+  "ikea_kwota_bazowa_po_rabacie": 23647.43,
+  "ikea_zmiany": [
+    {
+      "opis": "Krzesła: 22 × IKEA VIHALS (149 zł) zamiast LÄKTARE (299 zł)",
+      "bez_rabatu": -3300.0,
+      "z_rabatem": -2970.0
+    }
+  ]
 };
