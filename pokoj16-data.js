@@ -110,6 +110,18 @@ export const pokoj16 = {
       "zdjecie": "assets/pokoj16/podstawka.jpg"
     },
     {
+      "id": "klawiatura",
+      "grupa": "Stanowiska komputerowe i stół roboczy",
+      "rodzaj": "Klawiatura i mysz bezprzewodowe",
+      "nazwa": "Dell KM7321W zestaw klawiatura + mysz (580-AJQJ), szary",
+      "ilosc": 2,
+      "cena_szt": 339,
+      "sklep": "Morele.net",
+      "link": "https://www.morele.net/klawiatura-mysz-dell-km7321w-580-ajqj-8519998/",
+      "uwagi": "Po 1 zestawie przy biurkach (laptopy na podstawkach STENERIK). Łączność radiowa (adapter USB) i Bluetooth, układ US, kod 580-AJQJ, EAN 0884116382058; w magazynie Morele (30.11.2026).",
+      "zdjecie": "assets/pokoj16/klawiatura.jpg"
+    },
+    {
       "id": "krz_biuro",
       "grupa": "Stanowiska komputerowe i stół roboczy",
       "rodzaj": "Krzesło",
