@@ -1713,6 +1713,17 @@ body:not([data-view="room16"]) .room16-view {
   gap: 8px;
 }
 
+.shop-facts .shop-place {
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  padding: 3px 6px;
+  margin: 0 -6px;
+}
+
+.shop-facts .shop-place dt {
+  color: var(--accent-strong);
+}
+
 .shop-facts dt {
   color: var(--muted);
   font-weight: 700;

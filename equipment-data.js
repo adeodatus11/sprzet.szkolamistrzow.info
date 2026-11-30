@@ -10,6 +10,7 @@ export const dataUpdatedAt = "16.11.2026";
 // Pismo, według którego kupiono nowe monitory interaktywne i szafy.
 export const purchaseLetter = "pismo dyrektora Kalety z 15 listopada 2026 r.";
 const NEW_MONITOR = "Monitor interaktywny (75 cali, na statywie, kupiony wg pisma z 15.11.2026)";
+const NEW_MONITOR_WALL = "Monitor interaktywny (75 cali, na ścianę, nie na kółkach, kupiony wg pisma z 15.11.2026)";
 const NEW_CABINET = "Szafa na 30 urządzeń (kupiona wg pisma z 15.11.2026)";
 
 export const defaultRoomId = "2";
@@ -78,7 +79,8 @@ export const kpoAllocations = [
   { deviceId: "asus", roomId: "40", qty: 26, state: "moving", note: "po wyczyszczeniu i przygotowaniu" },
 
   // nowe monitory interaktywne na statywach (kupione wg pisma, do dostarczenia i zamontowania)
-  ...["2", "18", "29", "41"].map((roomId) => ({ deviceId: "interactive-bought", roomId, qty: 1, state: "planned", note: "kupiony wg pisma, do zamontowania na statywie" })),
+  ...["2", "18", "29"].map((roomId) => ({ deviceId: "interactive-bought", roomId, qty: 1, state: "planned", note: "kupiony wg pisma, do zamontowania na statywie" })),
+  { deviceId: "interactive-bought", roomId: "41", qty: 1, state: "planned", note: "kupiony wg pisma, na ścianę, nie na kółkach" },
   { deviceId: "interactive-bought", roomId: "09", qty: 1, state: "planned", note: "kupiony wg pisma, do zamontowania na statywie" },
 ];
 
@@ -112,7 +114,7 @@ export const otherAssets = [
     name: "Monitory interaktywne 75 cali na statywach (nowe)",
     qty: 5,
     note: `Kupione według: ${purchaseLetter}`,
-    plan: "Dostarczyć do sal 2, 18, 29, 41 i 09 i zamontować na statywach",
+    plan: "Dostarczyć do sal 2, 18, 29, 41 i 09 i zamontować: na statywach w salach 2, 18, 29 i 09, a w sali 41 na ścianie (nie na kółkach)",
   },
 ];
 
@@ -1162,7 +1164,7 @@ export const rooms = [
       group(G.media, ["Rzutnik (nowy, zostaje)"]),
       group(G.printers, ["Drukarka Xerox 7100 (duża, nowa, ARAW)"]),
       group(G.network, ["Przeciągnięty kabel sieciowy do podłączenia"]),
-      group(G.planned, [NEW_MONITOR]),
+      group(G.planned, [NEW_MONITOR_WALL]),
     ],
     tasks: [
       "Wyczyścić, przygotować i przenieść 26 laptopów Asus z sali 41 do sali 40 razem z szafą (w trakcie: Maciej Najwer)",
@@ -1171,7 +1173,7 @@ export const rooms = [
       "Podłączyć laptopy do internetu",
       "Podłączyć przeciągnięty kabel sieciowy",
       "Wpiąć drukarkę Xerox 7100 do sieci, żeby można było drukować z komputerów w salach 41, 42 i 37, także uczniowskich",
-      "Zamontować kupiony monitor interaktywny 75 cali na statywie",
+      "Zamontować kupiony monitor interaktywny 75 cali na ścianie (nie na kółkach)",
     ],
   }),
   room({

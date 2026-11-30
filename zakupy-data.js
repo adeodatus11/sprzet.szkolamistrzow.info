@@ -1,4 +1,4 @@
-// Zakładka "Zakupy listopad 2027": zestawienie zakupów dokładnie według arkusza (JSON z arkusza Claude).
+// Zakładka "Zakupy listopad 2026": zestawienie zakupów dokładnie według arkusza (JSON z arkusza Claude).
 // Dwa arkusze: "Wyposażenie maturalne" (ceny brutto) i "Wyposażenie pracowni" (ceny netto + VAT) z działami:
 // pracownia gastronomiczno-spożywcza i pracownia fryzjerska wg pisma z 17.11.2026 (podpisany wniosek na 125 000 zł); pracownia handlowa usunięta 27.11.2026 (niesfinansowana w całości).
 // lp to numer pozycji z arkusza (5a = pozycja dopisana później). Daty w formacie RRRR-MM-DD.
@@ -7,7 +7,7 @@
 // sumy: tylko sumy przy kontrofertach dla wyposażenia maturalnego (z arkusza); pozostałe sumy liczy strona.
 
 export const zakupyListopad = {
-  "tytul": "Zakupy listopad 2027",
+  "tytul": "Zakupy listopad 2026",
   "zrodlo": {
     "opis": "Arkusz Claude (zestawienie zakupów ZSZ nr 5)",
     "url": "https://claude.ai/artifact/NfdWVnneWSFudyGAmnRvdK"
@@ -275,7 +275,9 @@ export const zakupyListopad = {
               "cena_brutto": 21463.5,
               "link": "https://www.ceneo.pl/107976503"
             }
-          ]
+          ],
+          "lokalizacja": "Pokój nauczycielski (sala 16)",
+          "przeniesienie": "Xerox 7845 z pokoju nauczycielskiego → gabinet 25 (Arek Mocarski)"
         },
         {
           "lp": 12,
@@ -369,7 +371,9 @@ export const zakupyListopad = {
                   "link": "https://www.sklep-dell.pl/dell-pro-24-all-in-one-qc24250-bto154-qc24250-emea.html"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
+              "lokalizacja": "Gabinet 37",
+              "przeniesienie": "Dotychczasowy komputer z gabinetu 37 → administrator Maciej Fluder"
             },
             {
               "lp": 2,
@@ -399,7 +403,9 @@ export const zakupyListopad = {
                   "link": "https://printmark.pl/sklep/xerox-versalink-b7130-2"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 6 129,01 zł, oferta Y 6 129,01 zł, oferta Z 7 872,00 zł; kwota do planu 6 129,01 zł.",
+              "lokalizacja": "Pokój nauczycielski (sala 16)",
+              "przeniesienie": "Canon z pokoju nauczycielskiego → administrator Maciej Fluder"
             },
             {
               "lp": 3,
@@ -927,7 +933,8 @@ export const zakupyListopad = {
                   "link": "https://www.sklep-dell.pl/dell-pro-24-all-in-one-qc24250-bto154-qc24250-emea.html"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 4 267,48 zł, oferta Y 4 467,55 zł, oferta Z 6 424,84 zł; kwota do planu 4 267,48 zł.",
+              "lokalizacja": "Sala 41"
             },
             {
               "lp": 2,
@@ -971,7 +978,8 @@ export const zakupyListopad = {
                   "link": "https://www.mediaexpert.pl/komputery-i-tablety/drukarki-i-urzadzenia-biurowe/urzadzenia-wielofunkcyjne/urzadzenie-wielofunkcyjne-epson-ecotank-l6570"
                 }
               ],
-              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 570,00 zł, oferta Y 4 199,00 zł, oferta Z 5 700,00 zł; kwota do planu 4 819,82 zł."
+              "weryfikacja": "Pismo z 17.11.2026: oferta X 3 570,00 zł, oferta Y 4 199,00 zł, oferta Z 5 700,00 zł; kwota do planu 4 819,82 zł.",
+              "lokalizacja": "Gabinet 13 (Marzena Filusz)"
             },
             {
               "lp": 4,
@@ -1042,6 +1050,239 @@ export const zakupyListopad = {
               "weryfikacja": "Pismo z 17.11.2026: oferta X 3 000,00 zł, oferta Y 3 460,20 zł, oferta Z 3 954,00 zł; kwota do planu 3 000,00 zł."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "kaleta",
+      "nazwa": "Zakupy listopad 2026 / pismo p. Kaleta",
+      "opis": "Pismo dyrektora Kalety z 15.11.2026: 5 monitorów interaktywnych, już kupionych. Lokalizacje: sala 2, sala 18, sala 29, sala 41 (na ścianę, nie na kółkach), sala 09.",
+      "ceny": "brak",
+      "sumy": {},
+      "pozycje": [
+        {
+          "lp": 1,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 2",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 2,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 18",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 3,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 29",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 4,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 41: na ścianę, nie na kółkach!",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Montaż na ścianie, nie na kółkach (uchwyt ścienny).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 5,
+          "kategoria": "Monitor interaktywny",
+          "produkt": "Monitor interaktywny 75″ (zakup wg pisma p. Kalety)",
+          "parametry": "Kupiony wg pisma dyrektora Kalety z 15.11.2026; do dostarczenia i zamontowania",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "kupione": true,
+          "lokalizacja": "Sala 09",
+          "sklep": "Wg pisma dyrektora Kalety",
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Monitor na statywie (stojaku).",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        }
+      ]
+    },
+    {
+      "id": "przeniesienia",
+      "nazwa": "Sprzęt do przeniesienia",
+      "opis": "Sprzęt, który już jest w szkole i zmienia miejsce po zakupach: drukarki i komputer. Bez kosztów zakupu.",
+      "ceny": "brak",
+      "sumy": {},
+      "pozycje": [
+        {
+          "lp": 1,
+          "kategoria": "Drukarka (do przeniesienia)",
+          "produkt": "Drukarka Xerox 7845",
+          "parametry": null,
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "przenoszone": true,
+          "lokalizacja": "Gabinet 25 (Arek Mocarski)",
+          "przeniesienie": "Z pokoju nauczycielskiego (sala 16)",
+          "sklep": null,
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Zwalnia miejsce dla bizhuba C450i w pokoju nauczycielskim.",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 2,
+          "kategoria": "Komputer (do przeniesienia)",
+          "produkt": "Komputer z gabinetu 37",
+          "parametry": null,
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "przenoszone": true,
+          "lokalizacja": "Administrator Maciej Fluder",
+          "przeniesienie": "Z gabinetu 37",
+          "sklep": null,
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Zwalnia miejsce dla nowego MSI PRO AP242P w gabinecie 37.",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 3,
+          "kategoria": "Drukarka (do przeniesienia)",
+          "produkt": "Drukarka Canon",
+          "parametry": null,
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "przenoszone": true,
+          "lokalizacja": "Administrator Maciej Fluder",
+          "przeniesienie": "Z pokoju nauczycielskiego (sala 16)",
+          "sklep": null,
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": "Zwalnia miejsce dla Xerox VersaLink B7130 w pokoju nauczycielskim.",
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 4,
+          "kategoria": "Drukarka (do przeniesienia)",
+          "produkt": "Drukarka Xerox 3345",
+          "parametry": null,
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "przenoszone": true,
+          "lokalizacja": "Gabinet 04: psycholog i pedagog (Sylwia Bokuniewicz, Aleksandra Aszkiełowicz)",
+          "przeniesienie": "Z sali 37",
+          "sklep": null,
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": null,
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
+        },
+        {
+          "lp": 5,
+          "kategoria": "Drukarka (do przeniesienia)",
+          "produkt": "Drukarka Xerox 3345",
+          "parametry": null,
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": null,
+          "wartosc_brutto": null,
+          "przenoszone": true,
+          "lokalizacja": "Pedagog specjalny i asystent (Maria Kaszak, Iryna Kashtalian)",
+          "przeniesienie": "Z sekretariatu",
+          "sklep": null,
+          "dostepnosc": null,
+          "dostawa": null,
+          "link": null,
+          "uwagi": null,
+          "data_sprawdzenia": null,
+          "weryfikacja": null,
+          "kontroferty": []
         }
       ]
     }
