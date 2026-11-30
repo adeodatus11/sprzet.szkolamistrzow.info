@@ -985,33 +985,6 @@ export const zakupyListopad = {
             {
               "lp": 20,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
-              "produkt": "IKEA DRAGON widelec do sałatek/deserów, stal nierdzewna, 16 cm – opak. 6 szt.",
-              "parametry": "4 opak. = 24 widelczyki do ciasta",
-              "ilosc": 4,
-              "cena_szt_netto": 14.63,
-              "vat": 0.23,
-              "cena_szt_brutto": 17.99,
-              "wartosc_brutto": 71.96,
-              "sklep": "IKEA Wrocław (IKEA dla Firm)",
-              "dostepnosc": "W sprzedaży, na stanie (ikea.com/pl, 30.11.2026); ilości potwierdzić w IKEA Wrocław",
-              "dostawa": "Jedno zamówienie IKEA dla Firm z dostawą do szkoły",
-              "link": "https://www.ikea.com/pl/pl/p/dragon-widelec-do-salatek-deserow-stal-nierdz-30090382/",
-              "data_sprawdzenia": "2026-11-30",
-              "kontroferty": [],
-              "uwagi": "Nr art. 300.903.82.",
-              "wg_pisma": {
-                "status": "z_listy",
-                "poz": "20",
-                "nazwa": "Widelczyk deserowy",
-                "zmiana": "ta sama rzecz, dodatkowe sztuki do zastawy kawowej"
-              },
-              "na_ile_osob": "4 opak. × 6 szt. = 24 widelczyki: na 24 osoby",
-              "cena_katalogowa_brutto": 19.99,
-              "rabat": 0.1
-            },
-            {
-              "lp": 21,
-              "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA ARV BRÖLLOP patera z pokrywą, szkło bezbarwne, 29 cm",
               "parametry": "Dodatkowe 4 patery do zastawy kawowej",
               "ilosc": 4,
@@ -1037,7 +1010,7 @@ export const zakupyListopad = {
               "rabat": 0.1
             },
             {
-              "lp": 22,
+              "lp": 21,
               "kategoria": "Zastawa kawowa (na 24 osoby)",
               "produkt": "IKEA DRAGON łopatka do ciasta, stal nierdzewna, 25 cm",
               "parametry": "Dodatkowe 4 łopatki do zastawy kawowej",
@@ -1066,7 +1039,7 @@ export const zakupyListopad = {
           ],
           "kwota_pisma": 47194.49,
           "kwota_pisma_opis": "Kwota z pisma z 17.11.2026 na wyposażenie pracowni gastronomiczno-spożywczej",
-          "kwota_pisma_uwagi": "Tylko rzeczy z listy zgłoszonej do miasta: zastawa do pracowni na 120 osób (z zapasem), zastawa kawowa na 24 osoby (filiżanki, talerzyki i widelczyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma), roboty i zmywarki z Media Expert, szafy nierdzewne. Ceny IKEA z rabatem 10% (ceny katalogowe z 30.11.2026). Rzeczy spoza listy (półmiski, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki) przeniesione do pokoju nauczycielskiego jako dodatkowe wyposażenie.",
+          "kwota_pisma_uwagi": "Tylko rzeczy z listy zgłoszonej do miasta: zastawa do pracowni na 120 osób (z zapasem), zastawa kawowa na 24 osoby (filiżanki i talerzyki do ciasta, 4 patery i 4 łopatki ponad 4+4 z pisma; sztućce MARTORP na 24 osoby w pokoju nauczycielskim), roboty i zmywarki z Media Expert, szafy nierdzewne. Ceny IKEA z rabatem 10% (ceny katalogowe z 30.11.2026). Rzeczy spoza listy (półmiski, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki) przeniesione do pokoju nauczycielskiego jako dodatkowe wyposażenie.",
           "pismo_pominiete": [
             {
               "poz": "5",

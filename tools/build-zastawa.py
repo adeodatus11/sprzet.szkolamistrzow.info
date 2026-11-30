@@ -199,7 +199,7 @@ GRUPY = [
     ("serwowanie", "Do serwowania w pracowni",
      "Patery i łopatki w ilości z pisma (po 4 szt.) i podgrzewacze."),
     ("kawowa", "Zastawa kawowa: na 24 osoby",
-     "Filiżanki ze spodkiem, talerzyki i widelczyki do ciasta dla 24 osób oraz dodatkowe 4 patery i 4 łopatki (oprócz 4 + 4 szt. dla pracowni). Kubki, filiżanki do espresso, czajniczki, termosy, dzbanki i półmiski są w pokoju nauczycielskim (niżej)."),
+     "Filiżanki ze spodkiem i talerzyki do ciasta dla 24 osób oraz dodatkowe 4 patery i 4 łopatki (oprócz 4 + 4 szt. dla pracowni). Sztućce MARTORP na 24 osoby, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki i półmiski są w pokoju nauczycielskim (niżej)."),
     ("sprzet", "Sprzęt i wyposażenie pracowni", "Urządzenia, meble i sprzęt z pisma."),
 ]
 _order = {"sprzet": [4, 5, 6, 14, 3, 1, 2]}
@@ -403,7 +403,7 @@ details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; paddin
 </section>
 
 <section id="spoza"><h2>Pokój nauczycielski: dodatkowe wyposażenie <span class="h2s">{zl(s_mv)}</span></h2>
-<p class="sec">Zakupy do pokoju nauczycielskiego jako <b>dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora</b>: rzeczy spoza listy zgłoszonej do miasta przeniesione z pracowni (półmiski, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki) oraz nowe (kubki szklane, podkładki, serwetniki, tace, podstawki). Ceny IKEA z rabatem 10%.</p>
+<p class="sec">Zakupy do pokoju nauczycielskiego jako <b>dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora</b>: rzeczy spoza listy zgłoszonej do miasta przeniesione z pracowni (półmiski, kubki, filiżanki do espresso, czajniczki, termosy, dzbanki) oraz nowe (sztućce MARTORP na 24 osoby, kubki szklane, podkładki, serwetniki, tace, podstawki). Ceny IKEA z rabatem 10%.</p>
 <div class="tw"><table><thead><tr><th></th><th>Produkt</th><th class="r">Ilość</th><th class="r">Cena za szt.</th><th class="r">Razem</th></tr></thead><tbody>{mv_rows}
 <tr class="t"><td></td><td>Razem (katalogowo {zl(kat_mv)})</td><td></td><td></td><td class="r">{zl(s_mv)}</td></tr></tbody></table></div>
 </section>

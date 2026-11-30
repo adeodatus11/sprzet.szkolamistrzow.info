@@ -723,6 +723,18 @@ export const pokoj16 = {
       "zdjecie": "assets/pokoj16/espresso.jpg"
     },
     {
+      "id": "martorp",
+      "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
+      "rodzaj": "Komplet sztućców",
+      "nazwa": "IKEA MARTORP komplet sztućców, 30 szt., stal nierdzewna",
+      "ilosc": 4,
+      "cena_szt": 129,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/martorp-komplet-sztuccow-30-szt-stal-nierdz-30167507/",
+      "uwagi": "4 komplety: na 24 osoby (po 24 noże, widelce, łyżki, łyżeczki i widelczyki do ciasta) do gabinetu dyrektora. Nr art. 301.675.07; ten sam model co w pracowni gastronomicznej.",
+      "zdjecie": "assets/pokoj16/martorp.jpg"
+    },
+    {
       "id": "czajniczek",
       "grupa": "Dodatkowe wyposażenie: zestaw kawowy, gabinet dyrektora",
       "rodzaj": "Czajniczek do herbaty",
