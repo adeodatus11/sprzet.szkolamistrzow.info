@@ -475,21 +475,27 @@ export const zakupyListopad = {
             {
               "lp": 5,
               "kategoria": "Mały robot planetarny",
-              "produkt": "Maestro MR-557 – robot planetarny, misa 3 l, 1200 W",
-              "parametry": "Najmniejszy robot planetarny, jaki znalazłem: misa ze stali nierdzewnej 3 l, trzy końcówki (ubijanie, mieszanie, wyrabianie); niemarkowy, do małych porcji",
-              "ilosc": 1,
-              "cena_szt_netto": 178.05,
+              "produkt": "Bosch Serie 2 MUMS2EW00 – robot planetarny, 700 W, misa 3,8 l",
+              "parametry": "700 W, misa ze stali nierdzewnej 3,8 l, 4 prędkości, ruch planetarny, łagodny start, antypoślizgowe nóżki",
+              "ilosc": 2,
+              "cena_szt_netto": 389.43,
               "vat": 0.23,
-              "cena_szt_brutto": 219.0,
-              "wartosc_brutto": 219.0,
-              "sklep": "MediaMarkt",
-              "dostepnosc": "Dostępny online, dostawa od 03.12.2026 (MediaMarkt, sprzedaje Action S.A.)",
-              "dostawa": "Do potwierdzenia",
-              "link": "https://mediamarkt.pl/pl/product/_mikser-planetarny-maestro-mr-557-czarny-srebrny-172612739.html",
-              "uwagi": "Drugi, dużo mniejszy robot do małych ilości (np. 2 żółtka). Cena 237 zł brutto z wyników wyszukiwarki; promocja MediaMarkt była ważna tylko do 19.07.2026, więc cenę potwierdzić. W Empik ok. 220 zł brutto (bez linku). Przy 2 żółtkach 3 l to nadal dużo: do tak małych porcji lepszy może być ręczny mikser. Inne małe: Bosch MUM Serie 2 MUMS2EB01 (3,8 l, 700 W), cena w PLN do sprawdzenia. Cena spadła z 237 zł do 219 zł (30.11.2026).",
+              "cena_szt_brutto": 479.0,
+              "wartosc_brutto": 958.0,
+              "sklep": "Media Expert",
+              "dostepnosc": "W ofercie Media Expert (30.11.2026); cenę i dostępność potwierdzić na stronie przy zamówieniu",
+              "dostawa": "Do potwierdzenia w koszyku (Media Expert) lub odbiór w sklepie we Wrocławiu",
+              "link": "https://www.mediaexpert.pl/agd-male/do-kuchni/roboty-kuchenne/robot-planetarny-bosch-mums2ew00",
+              "uwagi": "Wybór szkoły: 2 szt. z Media Expert zamiast Maestro MR-557. Cena 479 zł za szt. wg Media Expert (30.11.2026).",
               "data_sprawdzenia": "2026-11-30",
               "weryfikacja": "Pismo z 17.11.2026: oferta X 237,00 zł, oferta Y 315,99 zł, oferta Z 319,00 zł; kwota do planu 237,00 zł.",
-              "kontroferty": []
+              "kontroferty": [
+                {
+                  "opis": "Maestro MR-557, misa 3 l, 1200 W (poprzedni wybór, MediaMarkt, 219 zł brutto)",
+                  "cena_netto": 178.05,
+                  "link": "https://mediamarkt.pl/pl/product/_mikser-planetarny-maestro-mr-557-czarny-srebrny-172612739.html"
+                }
+              ]
             },
             {
               "lp": 6,
