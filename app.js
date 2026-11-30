@@ -15,9 +15,9 @@ import {
   standardControlTasks,
   statusLabels,
   unresolvedItems,
-} from "./equipment-data.js?v=202611301828";
-import { zakupyListopad } from "./zakupy-data.js?v=202611301828";
-import { pokoj16 } from "./pokoj16-data.js?v=202611301828";
+} from "./equipment-data.js?v=202611301838";
+import { zakupyListopad } from "./zakupy-data.js?v=202611301838";
+import { pokoj16 } from "./pokoj16-data.js?v=202611301838";
 import {
   nis2Annex,
   nis2Deadlines,
@@ -30,7 +30,7 @@ import {
   nis2Sources,
   nis2Summary,
   nis2Updated,
-} from "./nis2-data.js?v=202611301828";
+} from "./nis2-data.js?v=202611301838";
 
 const els = {
   stats: document.querySelector("#stats"),
@@ -1073,7 +1073,7 @@ const r16PriceHtml = (item) => (r16Unit(item) !== item.cena_szt
 
 // Zdjęcie poglądowe z oferty (pole zdjecie, uzupełniane skryptem tools/fetch-product-images.mjs); bez zdjęcia: link do oferty.
 // Znacznik wersji plików (zmienia go tools/bump-version.mjs), żeby po publikacji przeglądarka nie brała starych plików z pamięci podręcznej.
-const ASSET_VERSION = "202611301828";
+const ASSET_VERSION = "202611301838";
 const withVersion = (url) => `${url}?v=${ASSET_VERSION}`;
 
 const r16Photo = (item) => (item.zdjecie
@@ -1102,9 +1102,15 @@ const renderRoom16List = () => {
   const rabat = r16CatalogTotal(ikea) - r16Total(ikea);
   const tiles = [
     ["total", pokoj16.rabat_ikea ? `Razem do zapłaty (brutto, z rabatem IKEA ${Math.round(pokoj16.rabat_ikea * 100)}%)` : "Razem do zapłaty (brutto)", zl(r16Total(items))],
+    ...(pokoj16.ikea_kwota_bazowa != null ? [
+      ["ikea-base", "Kwota bazowa IKEA (zaplanowana wcześniej, bez rabatu)", zl(pokoj16.ikea_kwota_bazowa)],
+    ] : []),
     ...(pokoj16.rabat_ikea ? [
-      ["ikea", `W tym IKEA po rabacie (katalogowo ${zl(r16CatalogTotal(ikea))})`, zl(r16Total(ikea))],
+      ["ikea", `IKEA teraz: z rabatem ${Math.round(pokoj16.rabat_ikea * 100)}% i dodatkowym wyposażeniem (katalogowo ${zl(r16CatalogTotal(ikea))})`, zl(r16Total(ikea))],
       ["discount", `Rabat IKEA ${Math.round(pokoj16.rabat_ikea * 100)}%`, zl(rabat)],
+    ] : []),
+    ...(pokoj16.ikea_kwota_bazowa != null ? [
+      ["ikea-diff", r16Total(ikea) <= pokoj16.ikea_kwota_bazowa ? "IKEA teraz poniżej kwoty bazowej o" : "IKEA teraz powyżej kwoty bazowej o", zl(Math.abs(Math.round((pokoj16.ikea_kwota_bazowa - r16Total(ikea)) * 100) / 100))],
     ] : []),
     ["count", "Pozycji", items.length],
   ];

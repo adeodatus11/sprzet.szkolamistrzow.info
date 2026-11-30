@@ -736,5 +736,7 @@ export const pokoj16 = {
     }
   ],
   "rabat_ikea": 0.1,
-  "rabat_ikea_opis": "Rabat 10% na wszystkie zakupy z IKEA; ceny katalogowe z ikea.com/pl."
+  "rabat_ikea_opis": "Rabat 10% na wszystkie zakupy z IKEA; ceny katalogowe z ikea.com/pl.",
+  "ikea_kwota_bazowa": 26274.93,
+  "ikea_kwota_bazowa_opis": "Kwota bazowa IKEA: zakupy w IKEA zaplanowane przed dodaniem dodatkowego wyposażenia, bez rabatu (lista z maila do IKEA)."
 };

@@ -270,6 +270,12 @@ s_mv = sum(val16(x) for x in MOVED); kat_mv = sum(x["cena_szt"] * x["ilosc"] for
 s_16 = sum(val16(x) for x in POKOJ); kat_16 = sum(x["cena_szt"] * x["ilosc"] for x in POKOJ)
 ikea_16 = sum(val16(x) for x in POKOJ if "IKEA" in x["sklep"]); ikea_16_kat = sum(x["cena_szt"] * x["ilosc"] for x in POKOJ if "IKEA" in x["sklep"])
 rab_16 = kat_16 - s_16
+BASE16 = P16.get("ikea_kwota_bazowa")
+ikea_base_items = [x for x in POKOJ if "IKEA" in x["sklep"] and x["grupa"] != G16]
+ikea_base_kat = sum(x["cena_szt"] * x["ilosc"] for x in ikea_base_items)
+ikea_base_rab = sum(val16(x) for x in ikea_base_items)
+ikea_mv_kat = sum(x["cena_szt"] * x["ilosc"] for x in MOVED if "IKEA" in x["sklep"])
+ikea_mv_rab = sum(val16(x) for x in MOVED if "IKEA" in x["sklep"])
 assert abs(sum(x[4] for x in PISMO) - kwota) < 0.01, sum(x[4] for x in PISMO)
 
 def mini(p):
@@ -401,9 +407,18 @@ details.cmp > summary {{ cursor:pointer; font-weight:700; font-size:19px; paddin
 <section id="calosc"><h2>Podsumowanie całości</h2>
 <p class="sec">Pracownia gastronomiczna i cały pokój nauczycielski (sala 16 z dodatkowym wyposażeniem). Rabat 10% na wszystkie zakupy z IKEA; pozostałe sklepy bez rabatu. Ceny brutto, bez dostawy i montażu.</p>
 <div class="tw"><table><thead><tr><th>Zakupy</th><th class="r">Cena katalogowa</th><th class="r">Rabat IKEA 10%</th><th class="r">Do zapłaty</th><th class="r">W tym IKEA</th></tr></thead><tbody>
-<tr><td><b>Pracownia gastronomiczna</b><div class="sm">{len(SEC["pozycje"])} pozycji z listy zgłoszonej do miasta; kwota z pisma {zl(kwota)}, oszczędność {zl(kwota - suma)}</div></td><td class="r">{zl(kat_g)}</td><td class="r">−{zl(rab_g)}</td><td class="r"><b>{zl(suma)}</b></td><td class="r">{zl(ikea_g)}</td></tr>
+<tr><td><b>Pracownia gastronomiczna</b><div class="sm">{len(SEC["pozycje"])} pozycji z listy zgłoszonej do miasta; kwota z pisma z 17.11.2026 {zl(kwota)}, oszczędność względem pisma {zl(kwota - suma)}</div></td><td class="r">{zl(kat_g)}</td><td class="r">−{zl(rab_g)}</td><td class="r"><b>{zl(suma)}</b></td><td class="r">{zl(ikea_g)}</td></tr>
 <tr><td><b>Pokój nauczycielski (sala 16)</b><div class="sm">{len(POKOJ)} pozycji, w tym dodatkowe wyposażenie {zl(s_mv)}</div></td><td class="r">{zl(kat_16)}</td><td class="r">−{zl(rab_16)}</td><td class="r"><b>{zl(s_16)}</b></td><td class="r">{zl(ikea_16)}</td></tr>
 <tr class="t"><td>Razem</td><td class="r">{zl(kat_g + kat_16)}</td><td class="r">−{zl(rab_g + rab_16)}</td><td class="r">{zl(suma + s_16)}</td><td class="r">{zl(ikea_g + ikea_16)}</td></tr>
+</tbody></table></div>
+
+<h3 style="margin:22px 0 6px">Pokój nauczycielski: zakupy w IKEA względem kwoty bazowej</h3>
+<p class="sec">Kwota bazowa to zakupy w IKEA zaplanowane wcześniej (lista z maila do IKEA), bez rabatu.</p>
+<div class="tw"><table><thead><tr><th>IKEA w pokoju nauczycielskim</th><th class="r">Bez rabatu</th><th class="r">Z rabatem 10%</th></tr></thead><tbody>
+<tr><td><b>Kwota bazowa</b>: dotychczas zaplanowane zakupy w IKEA</td><td class="r"><b>{zl(BASE16)}</b></td><td class="r">{zl(ikea_base_rab)}</td></tr>
+<tr><td>Dodane: dodatkowe wyposażenie (zestaw kawowy, gabinet dyrektora), {len(MOVED)} pozycji, {sum(x["ilosc"] for x in MOVED)} szt.</td><td class="r">+{zl(ikea_mv_kat)}</td><td class="r">+{zl(ikea_mv_rab)}</td></tr>
+<tr class="t"><td>IKEA teraz (z dodatkowym wyposażeniem)</td><td class="r">{zl(ikea_base_kat + ikea_mv_kat)}</td><td class="r">{zl(ikea_base_rab + ikea_mv_rab)}</td></tr>
+<tr><td><b>Różnica względem kwoty bazowej</b> (do zapłaty teraz minus kwota bazowa)</td><td></td><td class="r"><b>{"−" if ikea_base_rab + ikea_mv_rab <= BASE16 else "+"}{zl(abs(BASE16 - ikea_base_rab - ikea_mv_rab))}</b></td></tr>
 </tbody></table></div>
 </section>
 
