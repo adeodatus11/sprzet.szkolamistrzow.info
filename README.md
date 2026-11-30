@@ -35,6 +35,8 @@ Zasady opisu (też w komentarzu na początku pliku): zadania i decyzje zaczynaj�
 - strzałki ← i → na klawiaturze przełączają sąsiednie sale,
 - na telefonie dolny pasek ma przyciski „Poprzednia”, „Sale” (katalog) i „Następna”.
 
+- Osobna, niepodlinkowana strona `zastawa-7hq2mx/` porównuje zastawę do pracowni gastronomiczno-spożywczej: zamówienie 1 (Lubiana Kaszub/Hel, Krosno, sztućce Luca) i zamówienie 2 (wszystko z IKEA), ze zdjęciami, ceną za sztukę i wartością dla całej ilości. Stronę generuje `python3 tools/build-zastawa.py` (dane i ceny są w skrypcie); można ją wysłać jako link, nie pokazuje reszty serwisu.
+
 ## Publikacja
 
 Przed opublikowaniem zmian uruchom `node tools/bump-version.mjs`: ustawia nowy znacznik `?v=…` w adresach plików (`index.html`, importy i zdjęcia w `app.js`), więc przeglądarki od razu pobierają nową wersję zamiast kopii z pamięci podręcznej (GitHub Pages pozwala trzymać pliki do 10 minut).
