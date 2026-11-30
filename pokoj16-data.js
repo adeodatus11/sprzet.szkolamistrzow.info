@@ -149,7 +149,7 @@ export const pokoj16 = {
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "Przy stole roboczym. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "4 przy stole głównym, 4 przy stoliku przy aneksie. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
@@ -446,19 +446,19 @@ export const pokoj16 = {
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "W jadalni. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "Przy stole głównym. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
       "id": "krz_zapas",
       "grupa": "Jadalnia",
       "rodzaj": "Krzesło (zapasowe)",
-      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe, w narożniku)",
+      "nazwa": "IKEA VIHALS krzesło, biały / Tibbleby beżowoszary (dodatkowe, pod oknem)",
       "ilosc": 4,
       "cena_szt": 149,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/vihals-krzeslo-bialy-tibbleby-bezowoszary-30592760/",
-      "uwagi": "Na gości, w stosie w narożniku. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
+      "uwagi": "Na gości, w 2 stosach pod oknem. Nr art. 305.927.60; 49 × 55 × 81 cm, siedzisko 48 cm, bez podłokietników, sztaplowane, zdejmowane pokrycie do prania, EN 16139 (poziom 1), 110 kg. Zamiast LÄKTARE (299 zł).",
       "zdjecie": "assets/pokoj16/krzeslo_vihals.jpg"
     },
     {
@@ -482,7 +482,7 @@ export const pokoj16 = {
       "cena_szt": 39.99,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/lack-stolik-imitacja-debu-bejcowanego-na-bialo-70319028/",
-      "uwagi": "Przy sofach: jeden między sofami, drugi przy prawym końcu sofy od strony jadalni; wys. 45 cm",
+      "uwagi": "Jeden w narożniku przy ścianach, w kwadracie między końcami sof; drugi na razie nie ustawiony (w zapasie); wys. 45 cm",
       "zdjecie": "assets/pokoj16/stolik.jpg"
     },
     {
@@ -630,7 +630,7 @@ export const pokoj16 = {
       "id": "ogl_rog",
       "grupa": "Tablice na ścianach (ściany i zieleń poza zakupem)",
       "rodzaj": "Tablica korkowa",
-      "nazwa": "ALLboards tablica korkowa 80 × 60 cm, rama drewniana naturalna (filar w narożniku przy krzesłach)",
+      "nazwa": "ALLboards tablica korkowa 80 × 60 cm, rama drewniana naturalna (filar w narożniku nad sofą)",
       "ilosc": 1,
       "cena_szt": 40.99,
       "sklep": "Castorama (sprzedawca ALLboards)",
