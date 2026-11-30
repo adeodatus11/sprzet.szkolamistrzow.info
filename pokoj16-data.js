@@ -295,7 +295,7 @@ export const pokoj16 = {
       "cena_szt": 325,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/metod-szafka-st-polki-bialy-havstorp-bezowy-s89469862/",
-      "uwagi": "2 szt.: jedna obok szafki z szufladami, druga w miejscu zmywarki",
+      "uwagi": "2 szt.: jedna obok szafki z szufladami, druga obok zlewu (w miejscu zmywarki): w niej bez dolnej półki, na dnie 2 wysuwane ramy HÅLLBAR z koszami 22 l",
       "zdjecie": "assets/pokoj16/an_polki.jpg"
     },
     {
@@ -319,8 +319,32 @@ export const pokoj16 = {
       "cena_szt": 340,
       "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
       "link": "https://www.ikea.com/pl/pl/p/metod-szafka-pod-zlew-bialy-havstorp-bezowy-s49455131/",
-      "uwagi": "W sprzedaży, na stanie",
+      "uwagi": "Pod zlewem 2 wysuwane ramy HÅLLBAR z koszami 22 l",
       "zdjecie": "assets/pokoj16/an_zlew.jpg"
+    },
+    {
+      "id": "hallbar_rama",
+      "grupa": "Aneks kuchenny (lodówka i zmywarka poza zakupem)",
+      "rodzaj": "Wysuwana rama na kosz do segregacji",
+      "nazwa": "IKEA HÅLLBAR wysuwana rama do sortowania, jasnoszary",
+      "ilosc": 4,
+      "cena_szt": 100,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/hallbar-wysuwana-rama-do-sortowania-jasnoszary-20422853/",
+      "uwagi": "Nr art. 204.228.53; 26,5 × 45 × 31,5 cm, przykręcana do dna szafki, na 1 kosz 22 l. Po 2 ramy obok siebie w szafce pod zlewem i w szafce obok (w tej szafce bez dolnej półki).",
+      "zdjecie": "assets/pokoj16/hallbar_rama.jpg"
+    },
+    {
+      "id": "hallbar_kosz",
+      "grupa": "Aneks kuchenny (lodówka i zmywarka poza zakupem)",
+      "rodzaj": "Kosz do segregacji odpadów",
+      "nazwa": "IKEA HÅLLBAR kosz z pokrywką, jasnoszary, 22 l",
+      "ilosc": 4,
+      "cena_szt": 39.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/hallbar-kosz-z-pokrywka-jasnoszary-20420203/",
+      "uwagi": "Nr art. 204.202.03; 22 l, z pokrywką i naklejką do opisu. 4 kosze do segregacji (np. zmieszane, papier, plastik i metal, bio), każdy w wysuwanej ramie HÅLLBAR.",
+      "zdjecie": "assets/pokoj16/hallbar_kosz.jpg"
     },
     {
       "id": "zlew",
@@ -817,6 +841,11 @@ export const pokoj16 = {
       "opis": "Krzesła: 22 × IKEA VIHALS (149 zł) zamiast LÄKTARE (299 zł)",
       "bez_rabatu": -3300.0,
       "z_rabatem": -2970.0
+    },
+    {
+      "opis": "Aneks: 4 kosze HÅLLBAR 22 l z wysuwanymi ramami (2 pod zlewem, 2 w szafce obok)",
+      "bez_rabatu": 559.96,
+      "z_rabatem": 503.96
     }
   ]
 };
