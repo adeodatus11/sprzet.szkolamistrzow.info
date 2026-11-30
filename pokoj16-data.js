@@ -473,6 +473,18 @@ export const pokoj16 = {
       "zdjecie": "assets/pokoj16/sofa3.jpg"
     },
     {
+      "id": "stolik",
+      "grupa": "Wypoczynek",
+      "rodzaj": "Stolik",
+      "nazwa": "IKEA LACK stolik, imitacja dębu bejcowanego na biało, 55 × 55 cm",
+      "ilosc": 2,
+      "cena_szt": 39.99,
+      "sklep": "IKEA (Wrocław Bielany / ikea.com/pl)",
+      "link": "https://www.ikea.com/pl/pl/p/lack-stolik-imitacja-debu-bejcowanego-na-bialo-70319028/",
+      "uwagi": "Przy sofach: jeden między sofami, drugi przy prawym końcu sofy od strony jadalni; wys. 45 cm",
+      "zdjecie": "assets/pokoj16/stolik.jpg"
+    },
+    {
       "id": "cmd_monitor",
       "grupa": "Centrum dowodzenia (ekran dotykowy na ścianie przy drzwiach, obok bizhuba)",
       "rodzaj": "Monitor dotykowy",
