@@ -1285,6 +1285,41 @@ export const zakupyListopad = {
           "kontroferty": []
         }
       ]
+    },
+    {
+      "id": "pokoj16",
+      "nazwa": "Pokój nauczycielski (sala 16): komputer",
+      "opis": "Mały komputer do pokoju nauczycielskiego: 2 wyjścia obrazu (HDMI i DisplayPort), Windows 11 Pro, 16 lub 24 GB RAM, poleasingowy.",
+      "ceny": "brutto",
+      "sumy": {},
+      "pozycje": [
+        {
+          "lp": 1,
+          "kategoria": "Komputer mini (poleasingowy)",
+          "produkt": "Lenovo ThinkCentre M920q Tiny, i5-8500T, 16 GB RAM, 256 GB SSD, Windows 11 Pro (odnowiony)",
+          "parametry": "Mały komputer do pokoju nauczycielskiego: 2 wyjścia obrazu (HDMI + DisplayPort), Windows 11 Pro (nie Home), 16 GB RAM, sprzęt poleasingowy/odnowiony",
+          "ilosc": 1,
+          "cena_szt_netto": null,
+          "vat": null,
+          "cena_szt_brutto": 827.11,
+          "wartosc_brutto": 827.11,
+          "lokalizacja": "Pokój nauczycielski (sala 16)",
+          "sklep": "refurbed.pl",
+          "dostepnosc": "Do potwierdzenia",
+          "dostawa": "Do potwierdzenia",
+          "link": "https://refurbed.pl/p/lenovo-thinkcentre-m920q-tiny",
+          "uwagi": "Wymagania szkoły: koniecznie Windows 11 Pro (nie Home), złącza HDMI i DisplayPort, 16 lub 24 GB RAM, sprzęt poleasingowy. Z wyników wyszukiwarki tylko ta oferta wprost podaje Windows 11 Pro i 16 GB; w tytule oferty jest 1× DisplayPort, a HDMI tylko w specyfikacji, więc przed zakupem sprawdzić porty (HDMI + DisplayPort) i licencję Pro. Ofert z 24 GB nie znalazłem. Cena z wyszukiwarki, do potwierdzenia.",
+          "data_sprawdzenia": "2026-11-30",
+          "weryfikacja": "Nowa pozycja (30.11.2026).",
+          "kontroferty": [
+            {
+              "opis": "neonet.pl – HP EliteDesk 800 G6 Mini (i5-10500T), 16 GB, 256 GB SSD, Windows 11 Pro, odnowiony; chwilowo niedostępny; sprawdzić porty HDMI i DisplayPort",
+              "cena_brutto": 2049.0,
+              "link": "https://www.neonet.pl/p/1580260-komputer-odnowiony-hp-elitedesk-800-g6-i5-10500t-16gb-256-win11p-odnowiony.html"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
