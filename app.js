@@ -15,9 +15,9 @@ import {
   standardControlTasks,
   statusLabels,
   unresolvedItems,
-} from "./equipment-data.js?v=202611301023";
-import { zakupyListopad } from "./zakupy-data.js?v=202611301023";
-import { pokoj16 } from "./pokoj16-data.js?v=202611301023";
+} from "./equipment-data.js?v=202611301652";
+import { zakupyListopad } from "./zakupy-data.js?v=202611301652";
+import { pokoj16 } from "./pokoj16-data.js?v=202611301652";
 import {
   nis2Annex,
   nis2Deadlines,
@@ -30,7 +30,7 @@ import {
   nis2Sources,
   nis2Summary,
   nis2Updated,
-} from "./nis2-data.js?v=202611301023";
+} from "./nis2-data.js?v=202611301652";
 
 const els = {
   stats: document.querySelector("#stats"),
@@ -962,6 +962,19 @@ const shopSummaryText = (node) => {
   ].filter(Boolean).join(" · ");
 };
 
+// Kwota z pisma dla działu (np. pracowni) i porównanie z obecną sumą pozycji: ile zostaje albo brakuje.
+const shopBudgetHtml = (section) => {
+  if (section.kwota_pisma == null) return "";
+  const pay = shopTotals(section).pay;
+  const diff = Math.round((section.kwota_pisma - pay) * 100) / 100;
+  return `<div class="shop-budget">
+    <div><span>${escapeHtml(section.kwota_pisma_opis ?? "Kwota z pisma")}</span><strong>${zl(section.kwota_pisma)}</strong></div>
+    <div><span>Suma pozycji po zmianach</span><strong>${zl(pay)}</strong></div>
+    <div class="${diff >= 0 ? "is-saving" : "is-over"}"><span>${diff >= 0 ? "Oszczędność względem pisma" : "Brakuje względem pisma"}</span><strong>${zl(Math.abs(diff))}</strong></div>
+    ${section.kwota_pisma_uwagi ? `<p>${escapeHtml(section.kwota_pisma_uwagi)}</p>` : ""}
+  </div>`;
+};
+
 const shopItemsHtml = (items, sheet) => `<div class="shop-items">${items.map((item) => shopItemCard(item, sheet)).join("")}</div>`;
 
 const shopSheetHtml = (sheet) => {
@@ -976,6 +989,7 @@ const shopSheetHtml = (sheet) => {
           <h3 id="shop-title-${escapeHtml(section.id)}">${escapeHtml(section.nazwa)}</h3>
           <span>${escapeHtml(shopSummaryText(section))}</span>
         </div>
+        ${shopBudgetHtml(section)}
         ${shopItemsHtml(section.pozycje, sheet)}
       </section>
     `).join("");
@@ -1047,7 +1061,7 @@ const r16Total = (items) => items.reduce((sum, item) => sum + r16Value(item), 0)
 
 // Zdjęcie poglądowe z oferty (pole zdjecie, uzupełniane skryptem tools/fetch-product-images.mjs); bez zdjęcia: link do oferty.
 // Znacznik wersji plików (zmienia go tools/bump-version.mjs), żeby po publikacji przeglądarka nie brała starych plików z pamięci podręcznej.
-const ASSET_VERSION = "202611301023";
+const ASSET_VERSION = "202611301652";
 const withVersion = (url) => `${url}?v=${ASSET_VERSION}`;
 
 const r16Photo = (item) => (item.zdjecie

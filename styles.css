@@ -2539,3 +2539,48 @@ body:not([data-view="room16"]) .room16-view {
     padding-top: 2mm;
   }
 }
+
+/* Kwota z pisma przy dziale zakupów: kwota, suma po zmianach, oszczędność */
+.shop-budget {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.shop-budget > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.shop-budget span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.shop-budget strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-budget > div.is-saving {
+  border-left-color: var(--ready);
+  background: var(--ready-soft);
+}
+
+.shop-budget > div.is-over {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.shop-budget p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
