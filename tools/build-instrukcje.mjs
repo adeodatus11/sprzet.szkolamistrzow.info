@@ -262,8 +262,42 @@ const listBody = `
 <p class="foot">Źródło: sprzet.szkolamistrzow.info, zakładka „Zakupy listopad 2026”.</p>
 `;
 
+
+/* ---------- 3a. Każdy projekt (pula) na osobnej kartce ---------- */
+const POOL_FILES = { gastronomiczna: "zakupy-gastronomia", fryzjerska: "zakupy-fryzjerska", maturalne: "zakupy-maturalne" };
+const onePoolCss = listCss + `
+table.l { font-size:10.5px; }
+table.l th, table.l td { padding:2px 5px; line-height:1.3; }
+td.note { width:270px; font-size:10.5px; }
+@media print { @page { size:A4 landscape; margin:7mm; } }
+td.chk { width:140px; white-space:nowrap; }
+td.chk .stt { display:inline; margin-left:4px; }
+h1 { margin:2px 0 4px; }
+.legend { margin:0 0 6px; }
+`;
+const poolPages = groups.map(([pool, items]) => {
+  const P = POOLS[pool], rows = buildRows(pool, items);
+  const body = rows.map((r, i) => `<tr>
+    <td class="n">${i + 1}</td>
+    <td><b>${esc(r.type)}</b> – ${esc(r.name)}</td>
+    <td class="q">${r.qty} ${r.unit}</td>
+    <td>${esc(r.loc)}${r.move ? `<div class="mv">Przeniesienie: ${esc(r.move)}</div>` : ""}</td>
+    <td class="chk"><span class="box"></span>${r.status ? `<div class="stt">${esc(r.status)}</div>` : ""}</td>
+    <td class="note">${esc(r.note)}</td></tr>`).join("");
+  const extraFoot = pool === "gastronomiczna" ? `<p class="foot">Z pisma nie kupujemy: blendera (jest w zestawie z robotem Kenwood) i spodków do bulionówek (zamiast bulionówek są miski).</p>` : "";
+  const html = `
+<div class="eyebrow">ZSZ nr 5 we Wrocławiu · lista kontrolna zakupów · ${DATE}</div>
+<h1>${esc(P.title)}</h1>
+<p class="legend"><b>Pula:</b> ${esc(P.money)} · ${rows.length} pozycji. Kratka „Kupione” do odhaczenia; w „Notatce” to, co zmieniło się względem pisma albo co trzeba doprecyzować, i miejsce na dopisanie.</p>
+<div class="tw"><table class="l"><thead><tr><th>Lp.</th><th>Sprzęt (typ – model)</th><th>Ilość</th><th>Lokalizacja / przeniesienie</th><th>Kupione</th><th>Notatka / do doprecyzowania</th></tr></thead>
+<tbody>${body}</tbody></table></div>${extraFoot}
+<p class="foot">Źródło: sprzet.szkolamistrzow.info, zakładka „Zakupy listopad 2026”.</p>`;
+  return [POOL_FILES[pool], `Zakupy: ${P.title}`, html];
+});
+
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/monitory.html`, page("Monitory interaktywne w salach", monBody, monCss));
 writeFileSync(`${OUT}/serwis-kawowy.html`, page("Serwis kawowy dyrektora", kawBody, kawCss));
 writeFileSync(`${OUT}/zakupy-pracownie.html`, page("Lista kontrolna zakupów", listBody, listCss).replace('<div class="page">', '<div class="page wide">'));
+poolPages.forEach(([file, title, html]) => writeFileSync(`${OUT}/${file}.html`, page(title, html, onePoolCss).replace('<div class="page">', '<div class="page wide">')));
 console.log(`Lista: ${n} poz.; Monitory: ${MONITORS.length} sal; serwis: ${items.length} + ${extra.length} pozycji`);
