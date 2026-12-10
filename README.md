@@ -46,3 +46,4 @@ Repozytorium publikuje się przez GitHub Pages z gałęzi `main` i katalogu gł�
 ```text
 sprzet.szkolamistrzow.info
 ```
+- Osobne, niepodlinkowane instrukcje do druku (A4, po jednej kartce) w `instrukcje-5tq8wz/`: `monitory.html` (monitory interaktywne z pisma p. Kalety i dodatkowy do sali 33, sposób montażu) i `serwis-kawowy.html` (serwis kawowy do gabinetu dyrektora ze zdjęciami i ilościami). Generuje je `node tools/build-instrukcje.mjs` z danych strony.

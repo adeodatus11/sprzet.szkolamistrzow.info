@@ -15,9 +15,9 @@ import {
   standardControlTasks,
   statusLabels,
   unresolvedItems,
-} from "./equipment-data.js?v=202611302033";
-import { zakupyListopad } from "./zakupy-data.js?v=202611302033";
-import { pokoj16 } from "./pokoj16-data.js?v=202611302033";
+} from "./equipment-data.js?v=202612101037";
+import { zakupyListopad } from "./zakupy-data.js?v=202612101037";
+import { pokoj16 } from "./pokoj16-data.js?v=202612101037";
 import {
   nis2Annex,
   nis2Deadlines,
@@ -30,7 +30,7 @@ import {
   nis2Sources,
   nis2Summary,
   nis2Updated,
-} from "./nis2-data.js?v=202611302033";
+} from "./nis2-data.js?v=202612101037";
 
 const els = {
   stats: document.querySelector("#stats"),
@@ -1073,7 +1073,7 @@ const r16PriceHtml = (item) => (r16Unit(item) !== item.cena_szt
 
 // Zdjęcie poglądowe z oferty (pole zdjecie, uzupełniane skryptem tools/fetch-product-images.mjs); bez zdjęcia: link do oferty.
 // Znacznik wersji plików (zmienia go tools/bump-version.mjs), żeby po publikacji przeglądarka nie brała starych plików z pamięci podręcznej.
-const ASSET_VERSION = "202611302033";
+const ASSET_VERSION = "202612101037";
 const withVersion = (url) => `${url}?v=${ASSET_VERSION}`;
 
 const r16Photo = (item) => (item.zdjecie
