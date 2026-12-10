@@ -145,7 +145,125 @@ const kawBody = `
 <p class="foot">Mycie: czajniczki LYSRÄKA, termosy UNDERLÄTTA i pokrywki dzbanków myć ręcznie; porcelana, szkło, sztućce i dzbanki na mleko – w zmywarce.</p>
 `;
 
+
+/* ---------- 3. Lista kontrolna zakupów: pracownia gastronomiczna, pracownia fryzjerska, wyposażenie maturalne ---------- */
+const sheet = (id) => zakupyListopad.arkusze.find((a) => a.id === id);
+const section = (sid) => sheet("pracownie").sekcje.find((x) => x.id === sid);
+// typ sprzętu dla pozycji, których kategoria jest zbyt ogólna (zastawa) albo zawiera markę
+const TYPE_BY_NAME = [
+  [/VARDAGEN talerz głęboki/, "Talerz głęboki"], [/VARDAGEN talerzyk/, "Talerz deserowy / talerzyk do ciasta"], [/VARDAGEN talerz,/, "Talerz płytki"],
+  [/365\+ miska/, "Miska obiadowa"], [/VÄRDERA filiżanka/, "Filiżanka ze spodkiem"], [/365\+ szklanka/, "Szklanka"], [/MARTORP/, "Komplet sztućców"],
+  [/ARV BRÖLLOP/, "Patera na ciasto"], [/DRAGON łopatka/, "Łopatka do ciasta"],
+];
+const typeOf = (p) => (TYPE_BY_NAME.find(([re]) => re.test(p.produkt)) ?? [null, p.kategoria])[1];
+const cleanName = (p) => p.produkt.replace(/^IKEA\s+/, "").replace(/\s+–\s+opak\.\s*\d+\s*szt\./, " (opak. 6 szt.)")
+  .replace(/^Velano VELWEPR0007 – wentylator przemysłowy podłogowy 61 cm$/, "Velano VELWEPR0007, przemysłowy podłogowy 61 cm")
+  .replace(/^Technica – podgrzewacz gastronomiczny na pastę\/paliwo GN 1\/1 9 l – zestaw 2 szt\.$/, "Technica GN 1/1 9 l na pastę (zestaw 2 szt.)")
+  .replace(/^Szafka ze stali nierdzewnej, /, "B2B Partner, ").replace(/ – robot planetarny, 700 W, misa 3,8 l$/, ", 700 W, misa 3,8 l");
+const IKEA_ORDERED = "zamówione IKEA 09.12";
+// notatki: co się zmieniło względem pisma i co trzeba doprecyzować
+const NOTE = {
+  "gastronomiczna:Komputer All-in-One": "Nie do pracowni: do gabinetu 37 (kupione z puli pracowni).",
+  "gastronomiczna:Urządzenie wielofunkcyjne": "Nie do pracowni: do pokoju nauczycielskiego. Opcjonalnie podstawa z szufladą (Xerox 097S04907) – zdecydować.",
+  "gastronomiczna:Robot planetarny z podgrzewaniem": "Blender jest w zestawie – osobnego blendera z pisma nie kupujemy.",
+  "gastronomiczna:Mały robot planetarny": "Inny model niż w piśmie (było Maestro MR-557); 2 szt. zamiast 1.",
+  "gastronomiczna:Zmywarka": "Inny model niż w piśmie (było SMS4HVI14E). Przy zamówieniu sprawdzić aktualny kod rabatowy Media Expert.",
+  "gastronomiczna:Szafa ze stali nierdzewnej": "Zamiast lakierowanej szafy Umstahl z pisma.",
+  "gastronomiczna:Podgrzewacz (bemar na pastę)": "2 zestawy × 2 szt. = 4 podgrzewacze; pasta paliwowa osobno.",
+  "fryzjerska:Komputer All-in-One": "Nie do pracowni: do sali 41 (kupione z puli pracowni fryzjerskiej).",
+  "fryzjerska:Szafa": "Doprecyzować: model, wymiary i sklep (w piśmie tylko kwota).",
+  "fryzjerska:Urządzenie wielofunkcyjne A4": "Nie do pracowni: do gabinetu 13. Kwota w piśmie wyższa od oferty (rezerwa).",
+  "fryzjerska:Pomocnik fryzjerski": "Doprecyzować: model i sklep.",
+  "fryzjerska:Suszarka do włosów": "Doprecyzować: model i sklep.",
+  "maturalne:Urządzenie wielofunkcyjne": "Do pokoju nauczycielskiego (sala 16). Oferta e-mail Copytec.",
+  "maturalne:Zegar ścienny": "Dokupić 10 baterii AA (nie ma w zestawie).",
+  "maturalne:Flipchart": "Potwierdzić dostępność 8 szt.",
+  "maturalne:Napęd optyczny": "Potwierdzić kabel USB w zestawie.",
+};
+const LOC_DEFAULT = { gastronomiczna: "Pracownia gastronomiczna", fryzjerska: "Pracownia fryzjerska", maturalne: "Do ustalenia (sale egzaminacyjne)" };
+const POOLS = {
+  gastronomiczna: { label: "Gastronomiczna", title: "Pracownia gastronomiczno-spożywcza", money: "pismo z 17.11.2026 na wyposażenie pracowni, 47 194,49 zł" },
+  fryzjerska: { label: "Fryzjerska", title: "Pracownia fryzjerska", money: "pismo z 17.11.2026 na wyposażenie pracowni, 24 230,29 zł" },
+  maturalne: { label: "Maturalne", title: "Wyposażenie maturalne", money: "wniosek na wyposażenie maturalne, 15 000 zł" },
+};
+// łączymy w jeden wiersz ten sam produkt (np. filiżanki dla pracowni i do zastawy kawowej)
+const buildRows = (pool, items) => {
+  const out = [];
+  for (const p of items) {
+    const name = cleanName(p), type = typeOf(p);
+    const kaw = p.kategoria.startsWith("Zastawa kawowa");
+    const key = (p.uwagi ?? "").match(/Nr art\. ([\d.]+\d)/)?.[1] ?? name;
+    const prev = out.find((r) => r.key === key);
+    if (prev) { prev.qty += p.ilosc; prev.split.push(`${p.ilosc}${kaw ? " zastawa kawowa" : ""}`); continue; }
+    out.push({
+      key, type, name: name.replace("talerzyk deserowy", "talerzyk"), qty: p.ilosc, split: [`${p.ilosc}${kaw ? " zastawa kawowa" : " pracownia"}`],
+      unit: /opak\./.test(name) ? "opak." : /komplet/i.test(type) ? "kompl." : /zestaw 2 szt/.test(name) ? "zest." : "szt.",
+      loc: p.lokalizacja || LOC_DEFAULT[pool], move: p.przeniesienie || "",
+      status: /IKEA/.test(p.sklep ?? "") && pool === "gastronomiczna" ? IKEA_ORDERED : "",
+      note: NOTE[`${pool}:${p.kategoria}`] ?? (p.sklep === "Do ustalenia" ? "Doprecyzować: model i sklep." : ""),
+    });
+  }
+  out.forEach((r) => { if (r.split.length > 1) r.note = [`${r.split.join(" + ")}.`, r.note].filter(Boolean).join(" "); });
+  return out;
+};
+const groups = [
+  ["gastronomiczna", section("gastronomiczna").pozycje],
+  ["fryzjerska", section("fryzjerska").pozycje],
+  ["maturalne", sheet("maturalne").pozycje],
+];
+let n = 0;
+const groupHtml = groups.map(([pool, items]) => {
+  const P = POOLS[pool], rows = buildRows(pool, items);
+  return `<tr class="grp"><td colspan="7">${esc(P.title)} <span>· pula: ${esc(P.money)} · ${rows.length} poz.</span></td></tr>` + rows.map((r) => `<tr>
+    <td class="n">${++n}</td>
+    <td><b>${esc(r.type)}</b> – ${esc(r.name)}</td>
+    <td class="q">${r.qty} ${r.unit}</td>
+    <td class="pool">${esc(P.label)}</td>
+    <td>${esc(r.loc)}${r.move ? `<div class="mv">Przeniesienie: ${esc(r.move)}</div>` : ""}</td>
+    <td class="chk"><span class="box"></span>${r.status ? `<div class="stt">${esc(r.status)}</div>` : ""}</td>
+    <td class="note">${esc(r.note)}</td></tr>`).join("");
+}).join("");
+const gas2 = section("gastronomiczna");
+const skipped = (gas2.pismo_pominiete ?? []).map((x) => `poz. ${esc(x.poz)} ${esc(x.nazwa)} – ${esc(x.powod.replace(/\.$/, ""))}`).join("; ");
+const moves = sheet("przeniesienia").pozycje.map((p) => `<tr><td><b>${esc(p.kategoria.replace(/ \(do przeniesienia\)/, ""))}</b> – ${esc(p.produkt.replace(/^Drukarka /, ""))}</td><td>${esc(p.przeniesienie ?? "")}</td><td>${esc(p.lokalizacja ?? "")}</td><td class="chk"><span class="box"></span></td><td class="note">${esc(p.uwagi ?? "")}</td></tr>`).join("");
+const listCss = `
+.page.wide { width:297mm; min-height:210mm; padding:10mm 11mm; }
+table.l { width:100%; border-collapse:collapse; font-size:11.5px; }
+table.l th, table.l td { text-align:left; vertical-align:top; padding:3px 6px; border-bottom:1px solid var(--soft); }
+table.l th { font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); border-bottom:1.5px solid var(--ink); }
+table.l thead { display:table-header-group; }
+table.l tr { break-inside:avoid; }
+tr.grp td { background:var(--soft); font-weight:800; font-size:12.5px; padding:5px 6px; }
+tr.grp span { font-weight:400; font-size:11px; color:var(--muted); }
+td.n { width:22px; color:var(--muted); }
+td.q { white-space:nowrap; width:70px; }
+td.pool { width:82px; color:var(--muted); }
+td.chk { width:120px; }
+.stt { white-space:nowrap; }
+td.note { width:250px; color:var(--muted); font-size:11px; border-left:1px dashed var(--line); }
+.box { display:inline-block; width:13px; height:13px; border:1.5px solid var(--ink); border-radius:2px; vertical-align:-2px; }
+.stt { font-size:10px; color:var(--accent); margin-top:2px; }
+.mv { font-size:10.5px; color:var(--wall); margin-top:2px; }
+h2 { font-size:14px; margin:12px 0 5px; }
+.tw { overflow-x:auto; }
+@media screen and (max-width:1100px) { .page.wide { width:auto; min-height:0; margin:0; padding:16px; box-shadow:none; } table.l { min-width:980px; } }
+.legend { font-size:11px; color:var(--muted); margin:0 0 8px; }
+@media print { .page.wide { width:auto; min-height:0; padding:0; } @page { size:A4 landscape; margin:9mm; } }
+`;
+const listBody = `
+<div class="eyebrow">ZSZ nr 5 we Wrocławiu · lista kontrolna zakupów · ${DATE}</div>
+<h1>Zakupy: pracownia gastronomiczna, pracownia fryzjerska, wyposażenie maturalne</h1>
+<p class="legend">Każdy wiersz: typ sprzętu – model, ilość, pula (z jakich pieniędzy), gdzie ma trafić i co ewentualnie trzeba przenieść. Kratka „Kupione” do odhaczenia; w kolumnie „Notatka” jest to, co zmieniło się względem pisma albo co trzeba doprecyzować, i miejsce na dopisanie.</p>
+<div class="tw"><table class="l"><thead><tr><th>Lp.</th><th>Sprzęt (typ – model)</th><th>Ilość</th><th>Pula</th><th>Lokalizacja / przeniesienie</th><th>Kupione</th><th>Notatka / do doprecyzowania</th></tr></thead>
+<tbody>${groupHtml}</tbody></table></div>
+<p class="foot">Z pisma na pracownię gastronomiczną nie kupujemy: ${skipped}.</p>
+<h2>Przeniesienia sprzętu, który już jest w szkole</h2>
+<div class="tw"><table class="l"><thead><tr><th>Sprzęt</th><th>Skąd</th><th>Dokąd</th><th>Zrobione</th><th>Po co</th></tr></thead><tbody>${moves}</tbody></table></div>
+<p class="foot">Źródło: sprzet.szkolamistrzow.info, zakładka „Zakupy listopad 2026”.</p>
+`;
+
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/monitory.html`, page("Monitory interaktywne w salach", monBody, monCss));
 writeFileSync(`${OUT}/serwis-kawowy.html`, page("Serwis kawowy dyrektora", kawBody, kawCss));
-console.log(`Monitory: ${MONITORS.length} sal; serwis: ${items.length} + ${extra.length} pozycji`);
+writeFileSync(`${OUT}/zakupy-pracownie.html`, page("Lista kontrolna zakupów", listBody, listCss).replace('<div class="page">', '<div class="page wide">'));
+console.log(`Lista: ${n} poz.; Monitory: ${MONITORS.length} sal; serwis: ${items.length} + ${extra.length} pozycji`);
